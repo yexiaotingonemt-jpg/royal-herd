@@ -21,8 +21,10 @@ const make=(seed,ambush=-1)=>{
  for(let i=5;i>0;i--){let j=Math.floor((i+1)*r());[worth[i],worth[j]]=[worth[j],worth[i]]}
  return {hunt,safe,gold,worth,index}
 }
+const signal=(s,d)=>s.t>0&&s.rows[s.t-1].c===d.safe[s.t-1]
+const award=(s,d)=>d.worth[s.t]+(signal(s,d)?rules.letter:0)
 const initial=(lv=1,k=0,focus=3)=>({lv,k,focus,t:0,stock:[2,2,2],skill:k===1?2:1,score:0,stars:0,rows:[]})
-const rules={base:70,escape:60,pay:1,armor:.5,scans:2,command:10}
+const rules={base:70,escape:60,pay:1,armor:.5,scans:2,command:0,letter:70}
 function calc(s,d,c,skill=false,lanes=[],z=rules){
  let {t,k,stock}=s
  if(t>=6||!A.includes(c)||skill&&!s.skill)return null
@@ -30,8 +32,8 @@ function calc(s,d,c,skill=false,lanes=[],z=rules){
  if(skill&&k===1&&s.skill===1&&t<3-s.lv)return null
   if(!stock[sub]||use&&stock[c])return null
  let hit=d.hunt[t]===c,shadow=hit&&lanes[t]===c&&!s.rescued&&!(skill&&k===0),pass=!hit||(skill&&k===0)||shadow
- let prize=d.gold[t]===c?Math.round(d.worth[t]*z.pay):0
- let v=z.base+(pass?z.escape+Math.round(prize*(hit?z.armor+(s.lv-1)*.1:1))+(skill&&k===1?4:0)+(use?z.command+(s.lv-1)*4:0):0),stat=Math.round(v*bonus(apt[s.lv][s.focus===3?0:(k+3-s.focus)%3]))
+ let prize=d.gold[t]===c?Math.round(award(s,d)*z.pay):0
+ let v=z.base+(pass?z.escape+Math.round(prize*(hit?z.armor+(s.lv-1)*.1:1))+(skill&&k===1?4:0)+(use?z.command:0):0),stat=Math.round(v*bonus(apt[s.lv][s.focus===3?0:(k+3-s.focus)%3]))
  let friend=lanes[t]??-1,lit=friend>=0,link=lit&&pass&&c!==friend
  let more=shadow?2:link?1+(hit?0:d.hunt[t]===friend?2:0)+(prize>0?1:0):0
  let arr=stock.slice();arr[sub]--
@@ -47,7 +49,7 @@ function prob(s,d){
 function plan(s,d,mode=3,lanes=[],z=rules){
  const {t,k,stock,skill}=s,avail=A.filter(c=>stock[c])
  let p=prob(s,d)
- let f=d.safe[t],g=d.gold[t],n=d.gold[t+1],cash=d.worth[t]
+ let f=d.safe[t],g=d.gold[t],n=d.gold[t+1],cash=award(s,d)
  if(mode===0)return [avail[0],false]
  if(mode===1)return [stock[f]?f:avail.sort((a,b)=>stock[b]-stock[a])[0],false]
  if(mode===2)return [stock[g]?g:stock[f]?f:avail[0],false]
@@ -60,9 +62,15 @@ function plan(s,d,mode=3,lanes=[],z=rules){
   let shield=!(mode===5&&!s.rescued&&lanes[t]===c)&&skill&&k===0&&p[c]*(z.escape+pay)>=(t===5?1:t>=4?39:72)
   let escape=shield?1:1-p[c]
   let value=(z.escape+pay)*escape-(shield?p[c]*pay*(1-z.armor):0)+(permit?z.command*escape:0)
-  if(mode>=4){
-   if(stock[c]===1&&t<5)value-=n===c?d.worth[t+1]*.58:d.safe[t+1]===c?25:12
-   if(stock[c]===2)value+=8
+  if(mode>=4&&t<5){
+   let q=d.safe[t+1],worth=d.worth[t+1]+(c===f?rules.letter:0)
+   let sub=permit?stock.indexOf(Math.max(...stock)):c
+   let rem=A.map(x=>2-d.hunt.slice(0,t).filter(v=>v===x).length)
+   for(let h of A)if(p[h]){
+    let after=rem.map((v,m)=>v-+(h===m)),denom=5-t-after[q]
+    let best=Math.max(...A.map(x=>stock[x]>+(x===sub)?(z.escape+(n===x?worth*z.pay:0))*(x===q?1:1-after[x]/denom):0))
+    value+=p[h]*best
+   }
   }
   if(mode===5&&!s.rescued&&lanes[t]===c&&!shield)value+=p[c]*(180+pay)
   if(mode===5&&lanes[t]>=0&&lanes[t]!==c)value+=60*(escape*(1+Number(pay>0))+2*p[lanes[t]])
@@ -79,7 +87,7 @@ function run(d,m=4,lv=1,k=0,lanes=[],z=rules){
  }
  return s
 }
-return {R,A,all,colors,apt,bonus,specs,make,initial,calc,prob,plan,run,rules}
+return {R,A,award,signal,all,colors,apt,bonus,specs,make,initial,calc,prob,plan,run,rules}
 })()
 if(typeof module!='undefined')module.exports=Transit
 
@@ -171,7 +179,8 @@ function plausible(x,mode){
  if(mode==='simple')return w*5+q
  if(mode==='clue')return 0
  let left=2-d.hunt.slice(0,t).filter(v=>v===c).length
- return (w?d.worth[t]:0)+(q||!left?60:0)-(q?0:left*10)
+ let extra=i&&gates[i-1]===t-1&&p[i-1]===d.safe[t-1]?H.rules.letter:0
+ return (w?d.worth[t]+extra:0)+(q||!left?60:0)-(q?0:left*10)
  }))
 }
 function guess(x,mode){
@@ -383,7 +392,7 @@ function freshGame(seed=1789,tutorial=true){
  game={seed,r:Array.from({length:6},(_,i)=>fresh(i%3,1)),h:[[],[]],demo:tutorial}
  if(tutorial){
  game.r[2].l=game.r[4].l=0;let d=road(0),s=H.run(d,4,0,1,inLights(0))
- game.r[0]={...fresh(1,0),m:s.rows.map(x=>x.c+3*Number(x.skill)),lit:[0,2]}
+ game.r[0]={...fresh(1,0),m:s.rows.map(x=>x.c+3*Number(x.skill)),lit:s.rows.filter(x=>x.pass).slice(0,2).map(x=>x.t)}
  }
  duel=null;go(tutorial?1:0)
 }
@@ -400,7 +409,7 @@ function reset(tut){
 function progress(rows,n=6){
  return '<div class="progress">'+Array.from({length:n},(_,i)=>'<span class="'+(rows[i]?(rows[i].pass?'pass':'stop'):i===rows.length?'here':'')+'">'+(rows[i]?C[rows[i].c]+(rows[i].pass?' ✓':' ×'):'第'+(i+1)+'关')+'</span>').join('')+'</div>'
 }
-const talent=(k,l)=>['强闯一次，被查仍过关，保住'+[40,50,60][l]+'%悬赏。','侦察两次，过关另得4分。第二次第'+(4-l)+'关起可用。','一次改签，用余票换已耗尽的车，过关再得'+[6,10,14][l]+'分。'][k]
+const talent=(k,l)=>['强闯一次，被查仍过关，保住'+[40,50,60][l]+'%悬赏。','侦察两次，过关另得4分。第二次第'+(4-l)+'关起可用。','用最多的余票，改签一辆已无票的车。每夜一次。'][k]
 const power=(p,k=p.k)=>H.apt[p.l][p.focus===3?0:(k+3-p.focus)%3]
 const statName=(p,k=p.k)=>Math.round(H.bonus(power(p,k))*100)+'%'
 function answerLog(){
@@ -450,12 +459,13 @@ function draw(){
  let sees=c=>peek?d.hunt[t]===c?1:0:pr[c]
  let cards=A.map(c=>{
  let known=sees(c),ok=avail.includes(c),info=known===0?'<span class="clear">安全</span>':known===1?'<span class="risk">确定被查</span>':'可能被查'
- let price=c===gold?'悬赏 +'+d.worth[t]:c===lamp?'友军灯火':'普通车'
+ let carry=H.signal(s,d)
+ let price=c===gold?(carry?'含信 +':'悬赏 +')+(carry?H.award(s,d):d.worth[t]):c===safe&&t<5?'取密信':c===lamp?'友军灯火':'普通车'
  return btn('<span class="badge">'+info+'</span>'+coach(c)+'<span>'+C[c]+'车 · '+(s.stock[c]?s.stock[c]+'票':ok?'改签':'无票')+'</span><small>余查令 '+left[c]+'</small><div class="ribbon">'+price+'</div>','select('+c+')','car c'+c+(sel===c?' active':''),!ok)
  }).join('')
  let prev=s.rows.at(-1),proof=s.k===0?(armed?'取消强闯':'强闯'):s.k===1?(p.peek?'已查明':'侦察 ×'+s.skill):'自动改签'
  let info=!s.skill?'本场本领已用完':p.peek?'查令已锁定，换车仍生效':s.k===1&&!validSpy(s)?'第'+(4-s.lv)+'关可再侦察':talent(s.k,s.lv)
- let nxt=t<5?'下一关　'+tag(d.safe[t+1])+'安全　'+tag(d.gold[t+1])+'悬赏 +'+d.worth[t+1]:'最后一关　通过港口即可登船'
+ let nxt=t<5?'下关 '+tag(d.safe[t+1])+'安　'+tag(d.gold[t+1])+'赏 '+d.worth[t+1]+(sel===safe?' <b>+70 密信</b>':''):'最后一关　通过港口即可登船'
  let covered=lamp===sel&&!s.rescued&&!armed
  let lam=lamp===undefined?'':('<div class="lamp">'+friendName()+'点亮'+tag(lamp)+'车。'+(s.rescued?'本夜已挡查。':'同色可挡查一次。')+'异色过关救人，诱敌再得 2★。</div>')
  let prompt=sees(sel)===0?'稳过':covered?'队友掩护':armed?'强闯':sees(sel)===1?'会被查':'冒险'
@@ -468,7 +478,7 @@ function draw(){
  let hi=Math.max(...outcomes.map(x=>x.more)),link='　+'+range(outcomes.map(x=>x.points))+(hi?' / '+range(outcomes.map(x=>x.more))+'★':'')
  if(armed&&lamp===sel&&!s.rescued)info='此车有灯，可取消强闯留给下一关。'
  $('board').innerHTML=progress(s.rows)+hdr('<h3>'+gates[t]+'　选王后坐的车</h3>',btn(roles[s.k]+' +'+statName(p)+' ›','roster()','tiny'))+
- '<div class="strip">每关只查一色。车票与查令每色各两张，用完不补。</div><div class="cards">'+cards+'</div>'+
+ '<div class="strip">'+(t===0?'只查一色，每色两票。取密信，下一关走悬赏多得 70。':H.signal(s,d)?'<b>持有密信</b>　本关走悬赏车多得 70。':t===5?'最后一关 · 余查令为零的车也安全。':'只有标记「取密信」的车能为下关悬赏加 70。')+'</div><div class="cards">'+cards+'</div>'+
  hdr('<small>'+nxt+'</small>',btn('查记录','memo()','link'))+lam+
  '<header class="talent"><span>'+info+'</span>'+btn(proof,'skill()',armed?'choice':'',!s.skill||s.k===2||peek||s.k===1&&!validSpy(s))+'</header>'+
  btn('乘'+C[sel]+'车 · '+prompt+link,'travel()','gold main')+
@@ -476,7 +486,7 @@ function draw(){
 }
 function memo(){
  let {s,d}=contents(idx)
- modal('沿途战报',s.rows.map(r=>'<div class="line">'+report({...r,hunter:d.hunt[r.t]})+'<p>'+gates[r.t]+' · '+C[r.c]+'车　'+(r.skill?roles[s.k]+'出手　':'')+'含资质 +'+r.stat+'</p></div>').join('')||'第一关还未出发。')
+ modal('沿途战报',s.rows.map(r=>'<div class="line">'+report({...r,hunter:d.hunt[r.t]})+'<p>'+gates[r.t]+' · '+C[r.c]+'车　'+(r.skill?roles[s.k]+'出手　':'')+(r.t&&s.rows[r.t-1].c===d.safe[r.t-1]&&r.prize>d.worth[r.t]&&r.pass?'送信成功　':'')+'含资质 +'+r.stat+'</p></div>').join('')||'第一关还未出发。')
 }
 function crew(n){
  let x=state(2*n),y=state(2*n+1)
@@ -544,7 +554,7 @@ function stand(i=id(idx)){
 }
 function cases(){
  let i=id(idx),v=game.h[i]
- modal(who[i]+' · 反向追捕','<p>三段车辙各一色。两条证词能把六种走法缩到两种。再看对方当时的悬赏和危险，猜他走了哪一条。全中 45 分，中一处 12 分，全错 0 分。</p><p>前三案免费，另六案模拟加购，每两案一组，额外分合计乘 30% 四舍五入计榜，不会扣钱。案卷来自模拟对手，朋友出的题单独记战绩。</p>'+
+ modal(who[i]+' · 反向追捕','<p>三段车辙各一色。两条证词能把六种走法缩到两种。再看沿途的悬赏和危险，猜他走了哪一条。全中 45 分，中一处 12 分，全错 0 分。</p><p>前三案免费，另六案模拟加购，每两案一组，额外分合计乘 30% 四舍五入计榜，不会扣钱。案卷来自模拟对手，朋友出的题单独记战绩。</p>'+
  Array.from({length:9},(_,j)=>{
  let z=v[j]||[],x=Cases.ai(game.seed,j)
  return btn(hdr((j+1)+' · '+roles[x.g.s.k]+'　'+(j<3?'免费':'加案组 '+Math.ceil((j-2)/2)),z.length===3?'原分 +'+Cases.points(x,z):z.length?'继续':'进入 ›'),'caseGo('+j+')','pick',j>2&&v[j-1]?.length!==3||j>=3&&A.some(k=>v[k]?.length!==3))
@@ -585,7 +595,7 @@ function chase(){
  let log=x.gates.map((t,i)=>{
  let v=pick[i],r=s.rows[t],left=2-d.hunt.slice(0,t).filter(y=>y===d.gold[t]).length
  return '<div class="line">'+hdr((i+1)+'　'+gates[t]+'　'+(v==null?'等待选车':tag(v)),ended?(r.c===v?'<b>命中</b>':'实为 '+tag(r.c)):'<small>余令 '+A.map(c=>C[c]+(2-d.hunt.slice(0,t).filter(z=>z===c).length)).join(' ')+'</small>')+
- '<small>安全 '+tag(d.safe[t])+'　悬赏 '+tag(d.gold[t])+' +'+d.worth[t]+(ended?'　'+(r.skill?roles[s.k]+'出手':'')+(d.hunt[t]===r.c?'遇查':'避查'):'')+'</small></div>'
+ '<small>安全 '+tag(d.safe[t])+'　基础赏 '+tag(d.gold[t])+' +'+d.worth[t]+(ended?'　'+(r.skill?roles[s.k]+'出手':'')+(d.hunt[t]===r.c?'遇查':'避查'):'')+'</small></div>'
  }).join('')
  if(ended){
  let pts=Cases.points(x,a),paid=scoreOf(id(idx)).paid
@@ -604,8 +614,8 @@ function net(){
  chase()
 }
 function tips(){
- if(duel){modal('如何反追','<p>三段车辙里每色只出现一次。先按证词排除不可能的走法，再猜对方会为了悬赏冒多少风险。</p><p>余令是对方出车前，追兵各色还能查几次。余令为零的车必定安全。选两辆，末车会自动补上，收网前可以撤回。</p><p>全中得45分，命中一处得12分，全错得0分。友人交锋不计榜。</p>');return}
- modal('让王后穿过六道关卡','<p>看准颜色，点车，再点金色按钮。查中也能继续赶路。每种车两张票，追兵每种颜色也只有两枚查令。下关安全色会提前公开。金色按钮预估本关分数和同行星数。个人同档第一获得「密渡使」。</p><h3>读懂一条线索</h3><p>如果绯车已经被查过两次，之后乘绯车一定安全。若下关的悬赏正好在绯车上，今天值得留一张票。</p><h3>一手有多少分</h3><p>每关 70 分，过关加 60，走悬赏车再加 50、80 或 110。铁卫须提前发动，撞上追兵只保留部分悬赏。驿长在车票用完后可以改签一次，消耗余票最多的车票，平手按绯、翠、紫排序。过关分连同本领奖励和底分一起乘资质倍率取整。</p><h3>灯号与接应</h3><p>先行者最多点亮两处自己通过的关口。接应者走不同色并过关 +1★，走悬赏再 +1★，追兵查先行者的颜色再 +2★。每夜团队取较少的通关数加星。全不点灯，驿站会自动点亮最早两处。同色遭查时，每棒自动挡查一次，得2★并保住与铁卫相同的部分悬赏。铁卫主动强闯优先。星只计团队，挡查能提高当关个人得分。</p><h3>两种玩法</h3><p>三夜共六棒，按伊莎、罗兰交替。同行满 30★ 获得双灯勋章，38★ 解锁传说结局。传链接可交给朋友接棒，或把自己的行车记录给朋友追查。进度为本地快照，最新一棒有效，不能自动合并。</p>'+btn('选领队','hide();back();roster()','main'))
+ if(duel){modal('如何反追','<p>三段车辙里每色只出现一次。先按证词排除不可能的走法，再猜对方会为了悬赏冒多少风险。</p><p>相邻两关如果先取密信再乘悬赏车，后者多70分。余令是出车前追兵各色还能查几次。余令为零的车必定安全。选两辆，末车会自动补上，收网前可以撤回。</p><p>全中得45分，命中一处得12分，全错得0分。友人交锋不计榜。</p>');return}
+ modal('让王后穿过六道关卡','<p>看准颜色，点车，再点金色按钮。查中也能继续赶路。每种车两张票，追兵每种颜色也只有两枚查令。下关安全色会提前公开。金色按钮预估本关分数和同行星数。个人同档第一获得「密渡使」。</p><h3>读懂一条线索</h3><p>如果绯车已经被查过两次，之后乘绯车一定安全。若下关的悬赏正好在绯车上，今天值得留一张票。</p><h3>一手有多少分</h3><p>每关 70 分，过关加 60，走悬赏车再加 50、80 或 110。乘标记「取密信」的车后，紧接着一关悬赏多 70，过期失效。连续取信只保留一封。铁卫须提前发动，撞上追兵只保留部分悬赏。驿长在某色车票用完后可以改签一次，消耗余票最多的车票，平手按绯、翠、紫排序。过关分连同本领奖励和底分一起乘资质倍率取整。</p><h3>灯号与接应</h3><p>先行者最多点亮两处自己通过的关口。接应者走不同色并过关 +1★，走悬赏再 +1★，追兵查先行者的颜色再 +2★。每夜团队取较少的通关数加星。全不点灯，驿站会自动点亮最早两处。同色遭查时，每棒自动挡查一次，得2★并保住与铁卫相同的部分悬赏。铁卫主动强闯优先。星只计团队，挡查能提高当关个人得分。</p><h3>两种玩法</h3><p>三夜共六棒，按伊莎、罗兰交替。同行满 30★ 获得双灯勋章，38★ 解锁传说结局。传链接可交给朋友接棒，或把自己的行车记录给朋友追查。进度为本地快照，最新一棒有效，不能自动合并。</p>'+btn('选领队','hide();back();roster()','main'))
 }
 function settings(){
  modal('切换试局','<p>会替换本机当前试玩记录。可先在「接力」保存链接。</p>'+btn('首局示例 · 伊莎已点灯','reset(true)','pick')+btn('随机密渡 · 双人从头跑','reset(false)','pick')+'<p>本原型无账号或真实付费，关卡行动只保存在本机和你主动分享的链接里。</p>')
