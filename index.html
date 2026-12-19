@@ -1,0 +1,404 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>万马归城 · 王家马赛</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 10%,#325c5a,#0b252b 72%);min-height:100vh;color:#233c3a;font:15px/1.5 system-ui,"Microsoft Yahei",sans-serif}main{max-width:540px;margin:auto;background:#faf1d9;box-shadow:0 20px 55px #03191888;overflow:hidden;border:1px solid #d6ad6d;border-radius:15px}svg{width:100%;display:block}button{cursor:pointer;border:1px solid #c8b28e;background:#fff9e9;padding:8px 10px;border-radius:9px;font:inherit;color:inherit;font-weight:550;touch-action:manipulation;transition:filter .16s}button:disabled{cursor:default;opacity:.58}button:hover:enabled{filter:brightness(.94)}button:active:enabled{transform:translateY(1px)}b,h1,h2,h3{font-family:Georgia,'Songti SC',serif}small{font-size:12px;color:#5e6459}h1,h2,h3,p{margin:5px 0}h1{font-size:clamp(26px,7.5vw,39px);letter-spacing:.08em;line-height:1.2}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:5px}nav{background:#123b3d;color:#fff3d6;padding:4px 9px;font-size:14px}nav button,.plain,#talent{background:transparent;border:none;padding:6px}#banner{position:relative;color:#fff5da;display:flex;align-items:center;aspect-ratio:4}#scene{position:absolute;inset:0}#scene svg{height:100%}.label{position:relative;text-shadow:0 2px 5px #122929;margin-left:5%}.label small{color:#ffebbd;letter-spacing:.2em}.label b{font-size:21px}#total{font-size:13px;margin-left:10px}
+article{padding:5px 14px 10px}#command,#talent{font-size:13px}#talent{font-weight:bold}#pens,#horses,.arrange{display:grid;gap:6px;grid-template-columns:repeat(3,1fr)}.pen{padding:8px 9px 5px;background:#f1e4c7;border:1px solid #d7c29a;border-radius:10px}.pen.lit{background:#ffe9af;border-color:#bb842c;box-shadow:inset 0 0 0 2px #fffbdf}.counts{font-size:13px;font-variant-numeric:tabular-nums}.counts b{color:#895218}.counts strong{color:#0b705d}.slots{display:flex;gap:3px;margin:7px 0 4px}u{flex:1;height:10px;border-radius:3px;background:#d9c5a3}.new{background:#fffaeb;outline:1.5px dashed #317166;outline-offset:-1px}i{font-style:normal;font-size:12px;display:inline-block;vertical-align:1px;border-radius:5px;text-align:center;min-width:20px;line-height:20px;margin-right:3px;font-weight:bold}.c0,.s0.full{color:#fff4df;background:#b43f25}.c1,.s1.full{background:#fffefa;color:#6e5335;box-shadow:0 0 0 1px #ba9a64 inset}.c2,.s2.full{color:#fff;background:#213d5d}.row button{flex:1}#horses{grid-template-columns:repeat(5,1fr);margin-bottom:8px}.horse{padding:3px 1px;border-radius:9px;background:linear-gradient(#eedebc,#e3d0a9);color:#6a573b;font-size:13px}.horse svg{max-height:84px}.chosen{background:linear-gradient(#2e6761,#0e403f);color:#fff8e5;border-color:#206058;box-shadow:0 0 0 2px #e8bc62}.hired{background:#ffda8d;border:2px dashed #a36a26;color:#74390f}.active,.person{background:#1b5654;color:#fff6dc;border-color:#1e5b54}#next{padding:8px 0 3px;text-align:center;font-size:13px}#free{font-size:13px;padding:5px 9px}#aid{min-height:39px;text-align:center;margin:3px 0 6px;display:flex;flex-direction:column;gap:3px;justify-content:center;font-size:14px;color:#1e655e}#aid button{width:100%;padding:7px}.call{background:#e1f0d9;border-color:#669680;color:#145b50}.gold,#go{background:linear-gradient(#ffde8d,#e4aa48);border-color:#ba7a22;color:#57350f}#go{width:100%;font-size:18px;letter-spacing:.04em;font-weight:750;padding:10px}#last{font-size:13px;min-height:45px;width:100%;text-align:left;color:#49635c}#end{text-align:center;padding:20px 0}dialog{width:min(94vw,480px);max-height:88vh;background:#fcf3dc;border:2px solid #c7a665;color:inherit;border-radius:15px;padding:16px}dialog::backdrop{background:#041f24ad}dialog header{padding:6px 0}dialog section{padding:9px 0;border-top:1px solid #cab690}dialog p{font-size:14px;margin:8px 0}dialog h3{margin-top:14px}dialog .row{margin:8px 0}.arrange{grid-template-columns:1fr 1fr;font-size:13px}.arrange button{padding:9px 1px}#modalcontent>header:first-child{position:sticky;top:-16px;background:#fcf3dc;z-index:4}
+@media(min-width:600px){body{padding:14px}}@media(max-width:420px){article{padding:4px 9px 6px}nav{font-size:13px;padding:3px 5px}.pen{padding:6px 5px}#horses,#pens{gap:4px}.pen b{font-size:14px}.pen small{font-size:11px}#command,#talent{font-size:12px}button{padding:7px 5px}.row{font-size:14px}#hint{font-size:14px}.arrange{grid-template-columns:1fr}}@media(max-height:730px){#banner{aspect-ratio:5;overflow:hidden}#scene{inset:-15% 0}#last{min-height:26px}#next{padding-top:4px}#aid{margin:0}#go{padding:6px}}
+#mark{position:absolute;inset:0;z-index:1;pointer-events:none;text-align:center;background:linear-gradient(90deg,#0b3036e0,#214345ee,#0b3036d9);padding:10px 6px;color:#ffebaf;font-size:14px;align-content:center;text-shadow:none}#mark strong{font: bold 24px Georgia,serif;margin-right:8px;color:#ffdb7d}#mark div{font-size:13px;margin-top:2px}#mark i{vertical-align:3px}#banner{overflow:hidden}.call small{color:#18433e}button.gold small{color:#5a4013}#last{min-height:48px}
+@media(max-width:360px){.pen b{font-size:12px;white-space:nowrap}.pen i{display:none}.pen header{gap:1px}.counts{font-size:12px}.counts b{font-size:11px}.label small{display:none}.label b{font-size:16px}.label h1{font-size:22px}.label{font-size:12px}#hint{font-size:13px}#aid button{font-size:13px}#mark div{font-size:11px}#mark strong{font-size:18px}nav{font-size:12px}}
+</style></head><body><main>
+<nav><button id="actor" onclick="social()"></button><button id="round" onclick="schedule()"></button><button onclick="help()">规则</button></nav>
+<div id="banner"><div id="mark" hidden></div><div id="scene"></div><div class="label"><small>王家马赛</small><h1>万马归城</h1>本场 <b id="points"></b><span id="total"></span></div></div>
+<article>
+<header><span id="command"></span><button id="talent" onclick="formation()"></button></header><div id="pens"></div>
+<div id="play">
+<header style="margin:11px 0 8px"><b id="hint"></b><button id="free" onclick="freeCut()"></button></header>
+<div id="horses"></div><div id="cuts" class="row"></div><div id="next"></div><div id="aid"></div>
+<button id="go" onclick="commit()"></button></div><div id="end" hidden></div><button id="last" class="plain" onclick="historyPanel()"></button>
+</article><nav><button id="give" onclick="social()"></button><button id="duel" onclick="scorePanel()">三旗赛 · 称号</button><button onclick="schedule()">赛程</button><button onclick="muted=!muted;this.textContent=muted?'静音':'有声';sound(1)">静音</button></nav>
+</main><dialog id="panel"><div id="modalcontent"></div></dialog><script>
+const Herd=(()=>{
+ const apt=[625,10000,50625],sets=[[625,256,81],[10000,4096,1296],[50625,28561,10000]]
+ const rate=a=>Math.min(1500,Math.round(Math.pow(a,.25)*100))
+ const rng=s=>()=>((s=Math.imul(1664525,s)+1013904223>>>0)/4294967296)
+ const cuts=[[0,1,2],[1,2,3],[2,3,4],[0,1,3],[0,1,4],[0,2,3],[0,2,4],[0,3,4],[1,2,4],[1,3,4]]
+ const preset={bonus:65,triple:160,order:50}
+ function deck(seed,guide=0){
+  const r=rng(seed),pick=()=>Math.floor(3*r()),d=[],a=pick()
+  for(let t=0;t<8;t++){
+   let h=Array.from({length:5},pick)
+   let target=t%2?d[t-1].target:(t===0?a:(d[t-1].target+1+Math.floor(r()*2))%3)
+   d.push({h,target})
+  }
+  if(guide){d[0].h=[0,1,1,2,2];d[0].target=d[1].target=2;d[1].h=[1,0,1,2,0]}
+  return d
+ }
+ function init(level=1,plus=0,ride=sets[level]){
+  return {pens:[4,4,3],rates:ride.map(rate),score:0,turn:0,free:plus,trained:false}
+ }
+ function play(s,d,cut,aid=-1,k=preset){
+  if(cut>2&&s.free<=0)return null
+  let arr=cuts[cut],h=d.h,idx=aid<0?-1:h.findIndex((x,i)=>x===aid&&!arr.includes(i))
+  if(aid>=0&&idx<0)return null
+  let n=[0,0,0],pens=s.pens.slice(),gates=[],raw=0,stat=0
+  for(let i of arr)n[h[i]]++
+  const lead=s.rates.indexOf(Math.max(...s.rates))
+  const drive=k.lead!==false&&n[lead]>=2
+  if(drive)n[lead]++
+  if(aid>=0)n[aid]++
+  for(let c=0;c<3;c++){
+   pens[c]+=n[c]
+   let v=n[c]*20
+   if(pens[c]>=5){gates.push(c);pens[c]-=5;v+=40+(c===d.target?k.order:0)}
+   raw+=v;stat+=Math.round(v*s.rates[c]/10000)
+  }
+  if(aid>=0 && k.relay!==false && (pens[aid]!==0||gates.length<2))return null
+  const combo=gates.length===3?k.triple:gates.length===2?k.bonus:0
+  let learn=!s.trained&&gates.length===1
+  let gain=raw+combo+stat
+  return {next:{...s,pens,turn:s.turn+1,score:s.score+gain,free:s.free-(cut>2?1:0)+Number(learn),trained:learn||s.trained},n,drive,lead,idx,aid,gain,gates,combo,stat,learn,cut}
+ }
+ function moves(s,d,aids=[],k=preset){
+  let ms=[],seen=new Set()
+  for(let i=0;i<(s.free?10:3);i++){
+   for(let a of [-1,...aids]){
+    let v=play(s,d,i,a,k)
+    if(!v)continue
+    let code=v.n[0]*100+v.n[1]*10+v.n[2]
+    code=code*4+a+1; if(!seen.has(code)){seen.add(code);ms.push(v)}
+   }
+  }
+  return ms
+ }
+ return {apt,rate,sets,rng,cuts,preset,deck,init,play,moves}
+})()
+if(typeof module!='undefined')module.exports=Herd
+
+
+
+;
+// A completed run can replay one unaided move for the team record only.
+function bestReplay(records,index,history,color){
+ let best=null
+ let baseline=teamValue(records)
+ for(let j=0;j<history.length;j++){
+  let e=history[j]
+  if(e.m.aid>=0)continue
+  let v=(typeof module!='undefined'?require('./rules.js'):Herd).play(e.before,e.card,e.m.cut,color)
+  if(!v||v.gates.length!==3)continue
+  let next=records.map(x=>x.slice())
+  for(let c of v.gates)next[index][c]=Math.max(next[index][c],v.gain)
+  let diff=teamValue(next)-baseline
+  if(diff>0&&(!best||diff>best.diff))best={j,v,diff,record:next[index]}
+ }
+ return best
+}
+function teamValue(records){
+ return Math.max(...[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]].map(o=>o.reduce((v,i,c)=>v+records[i][c],0)))
+}
+if(typeof module!='undefined')module.exports={bestReplay,teamValue}
+
+;
+/* Original heraldry for the corral. No fonts, external images or shared fragment IDs. */
+function horse(c) {
+  const [ink,mane,lock,coat,lit,gleam,shade,face] = [
+    ['#4a1c21','#6d2320','#c64225','#d95a2c','#fa8a42','#ffd481','#9d3720','#6d2925'],
+    ['#493944','#89939e','#f9efdf','#f9efd7','#fffaf1','#ffffff','#c8b697','#8c8181'],
+    ['#121829','#142134','#466487','#243957','#36537c','#81aac2','#182638','#141d2e']
+  ][c] || ['#121829','#142134','#466487','#243957','#36537c','#81aac2','#182638','#141d2e'];
+  const profile='M49 19Q48 12 42 5Q53 6 60 17L69 5Q71 14 67 20Q79 23 80 37L94 55Q98 61 90 69L83 72L78 70L75 64L58 55Q52 66 62 78L75 88L56 95L16 89L24 72L9 76Q20 65 22 57L3 60Q15 52 20 41L6 42Q14 38 22 27L12 26Q23 16 36 19Q44 21 49 19Z';
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+  <path d="${profile}" fill="${ink}" stroke="#f3d18a" stroke-width="5"/>
+  <path d="${profile}" fill="${mane}" stroke="${ink}" stroke-width="2.8"/>
+  <path fill="${lock}" d="M12 27Q24 17 35 21Q44 24 49 21Q39 29 29 25Q21 23 12 27M11 41Q18 39 25 30Q33 25 41 29Q32 28 26 35Q20 41 11 41M7 58Q16 54 24 41L35 35Q28 39 24 49Q18 56 7 58M14 74Q27 61 31 46L37 41Q27 69 14 74"/>
+  <path fill="${coat}" d="M51 20L45 8L58 19L67 10L65 21Q75 22 79 37L93 56Q96 61 89 68L83 70L78 66L77 63L57 53Q47 71 70 87L54 93L19 88Q29 77 33 55Q35 29 51 20Z"/>
+  <path fill="${shade}" d="M51 22Q31 35 35 71L43 58L41 81L54 91L69 87Q48 75 57 53L48 48Q45 36 51 22M70 46L83 53L79 63L56 52Q66 55 70 46"/>
+  <path fill="${lit}" d="M50 19L45 8L54 15L59 24L54 20Q32 31 35 57Q39 35 49 34Q43 47 54 50Q50 33 65 28L73 29L66 22L62 23L68 10L59 20L56 19ZM76 35L92 56L82 52L70 38M21 86L34 65L32 78L37 74L33 87Z"/>
+  <path fill="${gleam}" d="M29 69Q36 25 52 24Q36 33 29 69M59 31L69 27L72 30L66 30ZM79 41L89 53L84 50Z"/>
+  <path fill="${ink}" d="M48 11L56 18L55 22ZM61 36Q65 31 72 33L71 38L66 39Z"/>
+  <circle cx="68" cy="35" r="1.55" fill="#ffefa9"/>
+  <path fill="${face}" d="M80 55L91 54Q98 61 88 68L83 70L78 66Z"/>
+  <path fill="${ink}" d="M85 59Q88 55 91 58Q91 63 85 62Z"/>
+  <path fill="none" stroke="${ink}" stroke-width="2" d="M82 64L87 66L90 65"/>
+  <path fill="none" stroke="${ink}" stroke-width="5" d="M54 21L57 40L78 61L78 60L87 48M78 61Q65 76 36 75"/>
+  <path fill="none" stroke="#e8a33c" stroke-width="3" d="M54 21L57 40L78 61L78 60L87 48M78 61Q65 76 36 75"/>
+  <path fill="none" stroke="#fff3bf" stroke-width="1.3" d="M55 25L58 39L76 57M81 54L86 48M74 64Q65 73 46 74"/>
+  <circle cx="57" cy="40" r="5.1" fill="#f2bc57" stroke="${ink}" stroke-width="1.8"/>
+  <path fill="#944133" d="M57 36.8L59.6 40L57 43L54.4 40Z"/>
+  <circle cx="78" cy="61" r="4" fill="none" stroke="#ffdc7d" stroke-width="2.7"/>
+  <path fill="${ink}" d="M24 80L66 82L73 88L55 94L16 89Z"/>
+  <path fill="#cf8830" d="M24 80L65 82L68 85L21 84Z"/>
+  <path fill="#ffdf89" d="M39 82L51 82L45 92Z"/>
+  <path fill="#aa4a28" d="M42 84H48L45 89Z"/>
+  </svg>`;
+}
+
+function vista() {
+  const id='corral'+(vista.sequence=(vista.sequence||0)+1);
+  const horses = [[421,223,1.13,0],[546,222,.94,1],[633,204,.81,0],[725,188,.6,1],[776,182,.47,0]];
+  const gallop=(x,y,s,phase)=>`<g transform="translate(${x},${y}) scale(${s})" fill="#173439" stroke="#173439" stroke-width="1" stroke-linejoin="round">
+    <ellipse cx="0" cy="0" rx="39" ry="2.6" opacity=".29"/>
+    <path d="M-14-32Q-26-41-34-32T-53-25Q-40-22-34-26L-39-21Q-32-21-28-26Q-23-32-18-25Z"/>
+    <path d="M6-30Q16-35 19-44L13-43Q19-51 27-50L29-55L32-50L35-53L34-47L42-39L41-36L32-38L28-37Q24-15 11-18L-4-18L-16-22Q-20-13-25-14L-24-25Q-24-35-13-33Q-5-30 6-30Z"/>
+    <path d="${phase?'M-21-25L-28-12L-19-2L-15-1L-23-12L-13-21M-13-24L-10-15L1-5L4-6L-5-16L-4-23M9-23L14-11L9-1L13-2L18-12L15-23M16-23L29-20L27-9L30-11L34-22L16-28':'M-17-26L-29-15L-49-12L-46-10L-27-11L-11-20M-20-22L-14-11L-27-3L-24-2L-9-10L-12-23M9-23L24-18L40-7L42-8L28-21L14-26M9-23L20-13L18-4L21-6L24-15L15-24'}"/>
+    <path stroke="#dfa651" fill="none" d="M17-45Q24-52 31-48M-19-32L-9-31M28-37L34-41M36-42L41-39"/>
+  </g>`;
+  const tower=(x,y,w,h,flag)=>`<g transform="translate(${x},${y}) scale(${w/20},${h/60})">
+    <path d="M0 0H20V60H0" fill="#df9853"/><path fill="#6f5b59" d="M0 0H12V60H0Z"/>
+    <path fill="#4b4a4b" d="M-3 4H23L20 10H0Z"/><path fill="#ffd185" d="M11 4H23L20 8H11Z"/>
+    <path fill="#3a4b51" d="M-5 4L10-20L25 4Z"/><path fill="#8b6750" d="M10-20L25 4H14Z"/>
+    <path d="M10-20V-31" stroke="#765140" stroke-width="1.4"/>
+    ${flag?'<path fill="#b64b32" d="M10-31Q23-36 32-29Q21-31 10-24Z"/>':''}
+    <path fill="#383f45" d="M4 20Q5 14 7 20V26H4ZM14 20Q15 14 17 20V26H14ZM6 35H9V42H6Z"/>
+    <path fill="#ffcf71" d="M4 20L6 18V25H4Z"/>
+  </g>`;
+  const trees=(x,y,count,scale,color)=>`<g transform="translate(${x},${y}) scale(${scale})" fill="${color}">`+
+    Array.from({length:count},(_,i)=>`<path transform="translate(${i*12},${5*Math.sin(i*.7)}) scale(${.45+.6*Math.sin(i*9+1)**2})" d="M0-66L-7-39L-4-41L-12-23L-7-25L-16-6L-11-8L-18 3L16 3L9-7L16-6L7-26L12-22L5-43L8-38Z"/>`).join('')+'</g>';
+  return `<svg viewBox="0 0 1080 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="100%" style="display:block">
+    <defs>
+      <linearGradient id="${id}sky" x2="0" y2="1"><stop stop-color="#72a6a9"/><stop offset=".34" stop-color="#f9bd79"/><stop offset=".55" stop-color="#ffdb8d"/><stop offset="1" stop-color="#f9a248"/></linearGradient>
+      <linearGradient id="${id}earth" x2=".05" y2="1"><stop stop-color="#e9b451"/><stop offset=".35" stop-color="#94a150"/><stop offset="1" stop-color="#246162"/></linearGradient>
+      <linearGradient id="${id}veil"><stop stop-color="#092631" stop-opacity=".91"/><stop offset=".24" stop-color="#082332" stop-opacity=".76"/><stop offset=".64" stop-color="#13343c" stop-opacity="0"/></linearGradient>
+      <radialGradient id="${id}glow"><stop stop-color="#fff2ae"/><stop offset=".5" stop-color="#ffe18e" stop-opacity=".6"/><stop offset="1" stop-color="#ffd591" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path fill="url(#${id}sky)" d="M0 0H1080V270H0Z"/>
+    <circle fill="url(#${id}glow)" cx="644" cy="96" r="185"/>
+    <circle cx="644" cy="95" r="48" fill="#fff7c5"/>
+    <path fill="#ffdfaf" opacity=".86" d="M145 66Q216 59 265 44L292 46L322 39L338 40L360 37L408 56L449 57L496 69L372 65L396 71ZM422 23L503 12L574 24L531 27L566 33L456 29ZM746 54L794 43L819 47L870 38L908 50L956 58L844 56ZM948 14L1028 4L1080 7V26Z"/>
+    <path fill="#fff3c6" opacity=".8" d="M333 77L445 73L492 75L535 72L574 78ZM506 89L616 84L666 90ZM947 70L1021 62L1080 64V68Z"/>
+    <path fill="#d99362" opacity=".58" d="M0 153V92L135 73L286 111L359 89L462 124L530 101L606 124L684 112L752 88L770 98L819 91L954 112L1022 66L1080 91V166Z"/>
+    <path fill="#897669" opacity=".8" d="M0 104L173 64L280 111L346 101L410 126L472 116L571 150L649 144L712 120L738 124L843 101L938 127L1041 86L1080 74V186H0Z"/>
+    <path fill="#fece78" d="M192 154L687 143L862 151L558 158Z"/>
+    <path fill="#476666" d="M0 176V123Q140 61 324 126Q438 117 581 169Q667 169 768 145L872 133L948 134Q1003 103 1080 108V212Z"/>
+    ${trees(244,149,39,.53,'#486663')}
+    ${trees(946,131,19,.64,'#476666')}
+    <path fill="#c38047" d="M767 139V107H911V139Z"/>
+    ${tower(848,59,22,76,true)}${tower(874,74,23,59,true)}
+    <path fill="#ac7047" d="M806 130V91L834 72L867 96V138Z"/><path fill="#38505a" d="M797 97L828 67L839 70L871 96Z"/>
+    ${tower(807,83,17,53,false)}${tower(834,88,19,53,false)}
+    <path fill="#774e42" d="M751 145V123H778V116H816V108H906V118H939V143Z"/>
+    <path fill="none" stroke="#ffc26b" stroke-dasharray="6 4" stroke-width="5" d="M752 123H779V116H817V108H904V118H935"/>
+    ${tower(773,96,18,47,true)}${tower(886,96,16,45,false)}${tower(916,103,18,40,false)}
+    <path fill="#493f3c" d="M814 145V126Q823 112 831 126V145Z"/><path fill="#ffb755" d="M818 144V128Q823 119 828 128V144Z"/>
+    <path fill="#325557" d="M651 176L737 144L758 133L786 141L819 137L839 137L867 132L899 133L926 129L952 124L989 149L1080 143V205Z"/>
+    <path fill="url(#${id}earth)" d="M0 166Q219 140 363 175Q560 204 696 164L819 139L830 139L941 157L1080 163V270H0Z"/>
+    <path d="M823 139Q854 152 779 165T736 181Q803 216 402 270H605Q819 219 754 182Q723 170 795 162Q852 150 825 139Z" fill="#f8c567"/>
+    <path fill="#ffe396" d="M367 182Q508 188 620 175L481 194ZM604 173L786 147L732 163ZM678 214L753 211L551 260Z"/>
+    <path fill="#4a795e" d="M0 168Q237 126 526 208L339 224L568 219L431 247H0ZM725 208Q881 177 1080 155V242Z"/>
+    <path fill="#28615c" d="M770 178Q858 152 969 144L1080 127V183Z"/>
+    ${trees(932,165,21,.79,'#275955')}
+    <path fill="#2e6a5c" d="M490 270Q794 208 1080 176V270Z"/>
+    <path fill="#5c875d" d="M690 250L873 208L952 206Z"/>
+    <path fill="#ffdc7a" opacity=".67" d="M319 229L504 208L445 222L460 227L293 247ZM490 214L637 195L559 213Z"/>
+    ${horses.map(h=>gallop(...h)).join('')}
+    <path fill="none" stroke="#57443a" stroke-width="2.4" stroke-linecap="round" d="M704 67L711 69L717 62M725 55L730 57L734 52M686 58L690 60L694 56M553 94L557 95L562 90"/>
+    <path fill="#173e41" d="M0 225Q217 195 442 270H0ZM669 270Q895 243 1080 190V270Z"/>
+    ${trees(971,254,12,1.56,'#183f40')}${trees(-21,236,11,1.93,'#153b3c')}
+    <path fill="url(#${id}veil)" d="M0 0H1080V270H0Z"/>
+  </svg>`;
+}
+
+;
+const $=id=>document.getElementById(id),H=Herd,C=['赤','雪','青'],B=['赤骝','雪骢','青骊'],N=['艾琳','诺拉','莱昂'],T=['新锐','中坚','精英'],crown=['第 1 日','第 2 日','第 3 日','金币加赛','礼包加赛']
+const orders=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]
+let team,who,round,cut,assist,custom,feed,seed,guide,focus,muted=true,ctx,view
+const me=()=>team[who],cur=()=>me().rounds[round],hand=(p=cur())=>p.d[p.s.turn]
+const name=i=>N[i],pct=r=>+(r/100).toFixed(2)+'%',pig=(c)=>'<i class="c'+c+'">'+C[c]+'</i>'
+const btn=(txt,fn,cls='',off=false)=>'<button class="'+cls+'" onclick="'+fn+'" '+(off?'disabled':'')+'>'+txt+'</button>'
+function start(fixed=true,lv=1){
+ seed=fixed?121337:Math.floor(Math.random()*2e9);guide=fixed;feed=[];focus=null
+ team=N.map((n,i)=>({level:i===0?lv:i===1?0:2,rounds:crown.map((_,r)=>({
+  s:H.init(i===0?lv:i===1?0:2,r===4?2:0),d:H.deck(seed+17239*(r+5*i),fixed&&r===0&&i!==2),wins:[],sent:[],offers:[],wish:-1,record:[0,0,0],log:[],perm:0,extra:r===4
+ }))}))
+ if(fixed){
+  who=1;round=0;cut=0;assist=-1
+  commit(true);dispatch(0,0,true);team[2].rounds[0].wish=1;team[2].rounds[0].d[0]={target:0,h:[0,2,2,1,1]}
+ }
+ select(0,0)
+}
+function select(i,r){who=i;round=r;focus=null;closePanel();resetMove();draw()}
+function resetMove(){cut=guide&&who===0&&round===0&&cur().s.turn===0?2:0;custom=null;assist=-1}
+function showPanel(title,html,kind=''){
+ view=kind;$('modalcontent').innerHTML='<header><h2>'+title+'</h2>'+btn('关闭','closePanel()')+'</header>'+html
+ if(!$('panel').open)$('panel').showModal();$('panel').scrollTop=0
+}
+function closePanel(){$('panel').close();view=''}
+function candidate(a=-1,i=cut){
+ if(i<0||!hand())return null
+ return H.play(cur().s,hand(),i,a<0?-1:cur().offers[a].c)
+}
+function switchCut(i){cut=i;custom=null;assist=-1;draw()}
+function horseClick(i){
+ if(!custom){switchCut(Math.max(0,Math.min(2,i-1)));return}
+ if(custom.includes(i))custom=custom.filter(j=>i!==j)
+ else if(custom.length<3)custom.push(i)
+ cut=H.cuts.findIndex(a=>a.length===custom.length&&a.every(j=>custom.includes(j)))
+ assist=-1;draw()
+}
+function freeCut(){if(custom){switchCut(0);return}custom=[];cut=-1;assist=-1;draw()}
+function call(i){assist=assist===i?-1:i;draw()}
+function sound(n){
+ if(muted)return
+ try{ctx??=new AudioContext()
+ for(let i=0;i<n+1;i++){let a=ctx.createGain(),o=ctx.createOscillator(),t=ctx.currentTime+i*.1
+ o.type='sine';o.frequency.value=[330,440,554,660][i];a.gain.setValueAtTime(.07,t);a.gain.exponentialRampToValueAtTime(.001,t+.42);o.connect(a).connect(ctx.destination);o.start(t);o.stop(t+.43)}}catch{}
+}
+const title=m=>['收马','单栏归队','双归','三归'][m.gates.length]
+function commit(silent=false){
+ let p=cur(),m=candidate(assist);if(!m)return
+ let base=candidate(),gift=assist<0?null:p.offers.splice(assist,1)[0]
+ let s=p.s,rec=gift?name(gift.from)+' 赶回'+C[gift.c]+'马，'+title(base)+'变'+title(m)+'，此手多得 '+(m.gain-base.gain)+' 分':''
+ if(gift){feed.unshift(name(who)+' · '+crown[round]+' · '+rec);p.wish=-1}
+ for(let c of m.gates){
+  p.record[c]=Math.max(p.record[c],m.gain)
+ }
+ for(let c of base.gates)if(!p.wins.includes(c))p.wins.push(c)
+ let entry={before:s,card:hand(),m,rec,num:s.turn+1,ord:hand().target,pre:s.pens,old:s.score}
+ p.log.unshift(entry);p.s=m.next;focus=entry
+ if(!silent){sound(m.gates.length);resetMove();draw();celebrate(entry);$('last').animate([{opacity:.3,transform:'translateY(4px)'},{opacity:1,transform:'none'}],320)}
+}
+function chance(to,c){
+ const p=team[to].rounds[round]
+ if(p.s.turn<8||p.replayed)return null
+ return bestReplay(team.map(t=>t.rounds[round].record),to,p.log,c)
+}
+function promptFor(to,c){
+ const p=team[to].rounds[round]
+ if(p.s.turn===8){let r=chance(to,c);return r?'重演第'+p.log[r.j].num+'手 · 队伍 +'+r.diff:''}
+ const ms=H.moves(p.s,hand(p),[c]).filter(v=>v.aid===c)
+ return ms.length?'当前可'+(ms.some(x=>x.gates.length===3)?'三归':'双归'):'留待后手'
+}
+function dispatch(to,c,silent=false){
+ const p=cur(),q=team[to].rounds[round]
+ if(round>2||to===who||p.sent.length||!p.wins.includes(c))return
+ if(q.s.turn===8){
+ let b=chance(to,c);if(!b)return
+ q.record=b.record;q.replayed=true;p.sent.push(to)
+ let note=name(who)+' 用'+C[c]+'骑帮'+name(to)+'重演第'+q.log[b.j].num+'手，队伍 +'+b.diff+'，个人分不变'
+ feed.unshift(crown[round]+' · '+note);draw();social();return
+ }
+ p.sent.push(to);q.offers.push({from:who,c});feed.unshift(name(who)+' 在'+crown[round]+'派'+B[c]+'骑手去帮 '+name(to))
+ if(!silent){draw();social()}
+}
+function signal(i){cur().wish=cur().wish===i?-1:i;draw();social()}
+function social(){
+ let p=cur(),off=round>2
+ showPanel('同行驿站', '<p>三人同机轮流操作。点名字换位，队友的选择会保留。'+(off?'加赛只计个人分，不派骑。':'每人每场只能派出一骑，选好对象和颜色。队友完赛后，可重演一次双归变三归，只增团体分。自己带满过哪一栏，就能派哪色骑手。')+'</p>'+
+ (!off?'<b>我想要的援骑</b><div class="row">'+C.map((x,c)=>btn(x+'骑'+(p.wish===c?' ✓':''),'signal('+c+')',p.wish===c?'active':'')).join('')+'</div>':'')+
+ team.map((x,i)=>{
+ let q=x.rounds[round],locked=off||who===i||p.sent.length>0
+ return '<section><header>'+btn(name(i)+(who===i?' · 当前':' ↗'),'select('+i+','+round+')','person')+'<small>'+T[x.level]+' · '+q.s.turn+'/8手 · '+q.s.score+'分</small></header>'+
+ '<p>'+C.map((y,j)=>pig(j)+q.s.pens[j]+'/5').join('　')+(q.wish>=0?'　需要'+C[q.wish]+'骑':'')+'</p>'+
+ (q.offers.length?'<small>待命　'+q.offers.map(z=>name(z.from)+'的'+C[z.c]+'骑').join('、')+'</small>':'')+
+ (locked?(p.sent.includes(i)?'<p>已派骑</p>':''):'<div class="row">'+(p.wins.length?p.wins.map(c=>{let h=promptFor(i,c);return h?btn('派'+C[c]+'骑给'+name(i)+'<br><small>'+h+'</small>','dispatch('+i+','+c+')',q.wish===c?'gold':''):''}).join('')||'<small>已完赛，没有可提升的重演机会。</small>':'本场先独立凑满一栏，即可派骑。')+'</div>')+'</section>'
+ }).join('')+'<h3>同行记录</h3>'+ (feed.map(x=>'<p>'+x+'</p>').join('')||'还没有人派骑。'),'social')
+}
+function formation(){
+ let p=cur(),s=p.s
+ showPanel('领骑与马术','<p>同队里有三种养成样本。每栏由一名骑士领骑，带入该骑士的总资质。最高资质者任主骑，圈中至少两匹主骑颜色，额外引来一匹同色。每场出发后锁定。</p>'+
+ H.sets[me().level].map((a,i)=>'<p>骑士 '+['Ⅰ','Ⅱ','Ⅲ'][i]+'　总资质 '+a+'　加成 '+pct(H.rate(a))+'</p>').join('')+
+ '<h3>赤骝　／　雪骢　／　青骊</h3><div class="arrange">'+orders.map((row,i)=>btn(row.map(j=>pct(H.rate(H.sets[me().level][j]))).join('　 /　 '),'arrange('+i+')',i===p.perm?'active':'',!!s.turn)).join('')+'</div>'+
+ '<h3>临场变阵</h3><p>本场第一次恰好单栏归队，获得一次任选三匹。礼包场额外增加两次。试验开关可在尚未出发时切换，测试能否临时拼出双归。</p>'+
+ btn(p.extra?'取消模拟特权':'模拟特权 · 变阵 +2','extra()',p.extra?'active':'',!!s.turn)+'<p>仅供测试，不会付费。当前剩余 '+s.free+' 次。</p>','form')
+}
+function arrange(i){let p=cur();if(p.s.turn)return;p.perm=i;p.s=H.init(me().level,p.extra?2:0,orders[i].map(j=>H.sets[me().level][j]));draw();formation()}
+function extra(){if(cur().s.turn)return;cur().extra=!cur().extra;arrange(cur().perm)}
+function tally(x){return x.rounds.reduce((v,p,j)=>v+(j>=3?Math.round((j===3?.10:.12)*p.s.score):p.s.score),0)}
+function relay(records){
+ return orders.map(o=>({o,val:o.reduce((v,i,c)=>v+records[i][c],0)})).sort((a,b)=>b.val-a.val)[0]
+}
+function rival(r){
+ return [0,1,2].map(i=>{
+ let s=H.init([1,2,0][i]),record=[0,0,0]
+ for(let d of H.deck(seed+99991+17239*(r+5*i))){
+ let m=H.moves(s,d).sort((a,b)=>b.gain-a.gain)[0];s=m.next;for(let c of m.gates)record[c]=Math.max(record[c],m.gain)
+ }
+ return {record,score:s.score}
+ })
+}
+function scorePanel(){
+ let result=[],bot=[0,0,0],ours=0,theirs=0
+ for(let r=0;r<3;r++){
+ let a=team.map(x=>x.rounds[r].record),b=rival(r),q=relay(a),w=relay(b.map(x=>x.record));ours+=q.val;theirs+=w.val
+ b.forEach((x,i)=>bot[i]+=x.score)
+ result.push('<section><header><b>'+crown[r]+'　'+q.val+' ∶ '+w.val+'</b><small>对方已完成</small></header><p>'+q.o.map((i,c)=>pig(c)+(a[i][c]?name(i)+' '+a[i][c]:'待归队')).join('　')+'</p></section>')
+ }
+ let l=team.map((x,i)=>[name(i),tally(x)]).concat(bot.map((v,i)=>[['苍隼','云雀','夜莺'][i]+' · 模拟',v])).sort((a,b)=>b[1]-a[1])
+ showPanel('王家马赛','<header><h3>三旗团体赛</h3><b>晨星 '+ours+' ∶ '+theirs+' 苍羽</b></header><p>每日各取赤、雪、青归队时的一手最高分，每人仅代表一色，自动选总和最高的组合。未出战记零。对手为三位按即时高分出手的模拟骑手。</p>'+result.join('')+'<h3>个人榜　·　首名试授金辔公爵</h3>'+l.map(([s,v],i)=>'<header><span>'+(i+1)+'　'+s+'</span><b>'+v+'</b></header>').join('')+'<p>个人榜含加赛，金币场 10%，礼包场 12%。对手仅跑三场。这里展示小样本积分，不推算线上名次。</p>'+btn('查看我的场次','schedule()'))
+}
+function schedule(){
+ showPanel(name(who)+'的赛程','<p>试玩开放所有场次。前三场可借骑并参加团体赛，金币场按 10%、礼包场按 12%（四舍五入）计个人分。每场八手，支持随时切换。</p>'+me().rounds.map((p,i)=>'<header>'+btn(crown[i]+(round===i?' · 当前':''),'select('+who+','+i+')',i===round?'active':'')+'<span>'+p.s.turn+'/8 手　'+p.s.score+(i>=3?' → '+Math.round((i===3?.10:.12)*p.s.score):'')+' 分</span></header>').join('')+'<p>模拟加赛和特权均不扣费。礼包场预置变阵 +2。常规三场达 3,000 分为主奖励测试线。</p><h3>重开整期 · 清空三人进度</h3>'+btn('重置首局示例','restart(1,1)')+btn('留马挑战 · 217 还是 131','lesson()')+'<div class="row">'+T.map((x,i)=>btn('随机 · '+x,'restart(0,'+i+')')).join('')+'</div><small>随机模式切换艾琳的养成档，所有人从零开始。</small>')
+}
+function lesson(){
+ if(!confirm('开始留马挑战？会重置三人进度。'))return
+ start(false,1);seed=189629
+ team.forEach((t,i)=>t.rounds.forEach((q,r)=>q.d=H.deck(seed+17239*(r+5*i))))
+ draw()
+}
+function restart(f,l){if(confirm('清空三人本期成绩与骑手记录？'))start(!!f,l)}
+function historyPanel(){
+ showPanel('归队日志',cur().log.map(e=>'<section><header><b>第'+e.num+'手 · '+title(e.m)+'</b><b>+'+e.m.gain+'</b></header><p>'+e.m.n.map((x,i)=>pig(i)+e.pre[i]+'＋'+x+' → '+e.m.next.pens[i]).join('　')+'</p><small>'+details(e)+'</small><p>'+e.rec+'</p></section>').join('')||'尚未出发。')
+}
+function details(e){let m=e.m;return '收马 '+(60+(m.idx>=0?20:0)+(m.drive?20:0))+'　归队 '+m.gates.length*40+'　王令 '+(m.gates.includes(e.ord)?50:0)+'　骑士 '+m.stat+'　连归 '+m.combo}
+function help(){
+ showPanel('如何赶马','<h3>圈三匹，同色满五归队</h3><p>点马群或左、中、右队切换。圈内有两匹以上主骑色，主骑额外引来一匹同色。每匹 20 分，满五匹再加 40 分，多余留到下一手。每两手一换的王令颜色归队再加 50 分。每色小计按本栏骑士加成，独立四舍五入。</p><h3>留一手，等双归</h3><p>一手同时满两栏另加 65 分，满三栏另加 160 分。首次只满一栏，学会一次变阵，可跳过中间的马任挑三匹。末手后余马不另计。</p><h3>借一骑，接成第三栏</h3><p>在同行驿站换人、点名派骑。派出的颜色必须由自己圈的三匹完成过归队。援骑能从圈外赶回同色一匹，仅限正好让另一栏满五、单归变双归或双归变三归时使用。每手限一骑，全场只能派给一位队友一次。队友完赛后可用自己的派骑机会将对方一手未借骑的双归重演为三归，只提升团体分，每人最多被重演一次。</p><p>本地同机轮流试玩，首局诺拉已完成第一手并派赤骑。刷新重开，无联网和真实支付。</p>'+btn('查看领骑','formation()')+' '+btn('查看赛程','schedule()'))
+}
+
+;
+function draw(){
+ $('mark').hidden=true
+ let p=cur(),s=p.s,d=hand(),m=candidate(assist),base=candidate(),lead=s.rates.indexOf(Math.max(...s.rates)),done=!d
+ $('actor').innerHTML=name(who)+' · '+T[me().level]+' ⇄'
+ $('round').textContent=crown[round]+'　'+Math.min(s.turn+1,8)+'/8 手 ▾'
+ $('points').textContent=s.score+(round>=3?' ×'+(round===3?'10%':'12%'):'')
+ $('duel').textContent=round<3?'三旗 '+teamValue(team.map(t=>t.rounds[round].record))+' ∶ '+teamValue(rival(round).map(x=>x.record)):'三旗赛 · 称号'
+ $('total').textContent='个人 '+tally(me())+' 分'
+ $('command').innerHTML=done?(round>=3?'计榜 +'+Math.round((round===3?.10:.12)*s.score):'本场已完成'):('王令 '+pig(d.target)+' 归队 +50'+(s.turn%2?' · 末手':' · 两手'))
+ $('talent').innerHTML='主骑 '+pig(lead)+' 选二引一 ›'
+ $('pens').innerHTML=B.map((b,c)=>{
+ let v=s.pens[c],a=m?m.n[c]:0,f=v+a>=5
+ return '<div class="pen '+(f?'lit':'')+'"><header><b>'+pig(c)+b+'</b><small>+'+pct(s.rates[c])+'</small></header><div class="slots">'+[0,1,2,3,4].map(j=>'<u class="s'+c+' '+(j<v?'full':j<v+a?'new':'')+'"></u>').join('')+'</div><div class="counts">'+v+'/5'+(a?' <strong>+'+a+'</strong>':'')+(f?' <b>归队</b>':'')+'</div></div>'
+ }).join('')
+ $('play').hidden=done;$('end').hidden=!done
+ if(!done){
+ let chosen=custom||H.cuts[cut],nxt=p.d[s.turn+1]
+ $('hint').textContent=custom?'点任意三匹 · 已选 '+chosen.length+' 匹':'圈相邻三匹，同色满五匹归队'
+ $('free').textContent=custom?'还原':('变阵 ×'+s.free);$('free').disabled=!custom&&!s.free
+ $('horses').innerHTML=d.h.map((c,i)=>btn(horse(c)+'<span>'+(m&&m.idx===i?'援 · ':'')+B[c]+'</span>','horseClick('+i+')','horse h'+c+(chosen.includes(i)?' chosen':m&&m.idx===i?' hired':''))).join('')
+ $('cuts').innerHTML=['左队','中队','右队'].map((x,i)=>{let z=candidate(-1,i);return btn(x+' <b>+'+z.gain+'</b>','switchCut('+i+')',i===cut?'active':'')}).join('')
+ $('next').innerHTML=nxt?'下手　'+nxt.h.map(pig).join('')+'　王令 '+C[nxt.target]:'最后一手　余马不另计分'
+ let calls=p.offers.map((o,i)=>{
+ let q=candidate(i)
+ if(!q){
+ let can=H.moves(s,d,[o.c]).find(z=>z.aid===o.c)
+ return '<small>'+name(o.from)+'的'+C[o.c]+'骑 · '+(can?(can.cut<3?'可选'+['左','中','右'][can.cut]+'队借骑':'可变阵借骑'):'等能多满一栏再借')+'</small>'
+ }
+ return btn((assist===i?'收回':'借')+name(o.from)+'的'+C[o.c]+'骑　'+title(base)+' → '+title(q)+'　+'+(q.gain-base.gain),'call('+i+')',assist===i?'active':'call')
+ })
+ $('aid').innerHTML=calls.join('')||(round<3?btn('向同行亮旗，找能多凑一栏的援骑 ›','social()','plain'):'<small>个人加赛 · 不可借骑</small>')
+ $('go').disabled=!m
+ $('go').innerHTML=m?('赶马入城　+'+m.gain+'　'+(m.gates.length?title(m):'')+(m.drive?' · 主骑+1':'')):'再选 '+(3-chosen.length)+' 匹'
+ }else{
+ $('end').innerHTML='<h2>'+crown[round]+'　'+s.score+' 分</h2><p>'+p.log.filter(e=>e.m.gates.length>1).length+' 次连归　'+p.log.filter(e=>e.rec).length+' 次借骑　个人累计 '+tally(me())+' 分</p><p>常规三场 '+me().rounds.slice(0,3).reduce((a,x)=>a+x.s.score,0)+' / 3000 分</p>'+btn('查看三旗赛','scorePanel()')+' '+(round<4?btn('进入'+crown[round+1],'select(who,'+(round+1)+')','gold'):btn('重开或换场','schedule()','gold'))
+ }
+ let e=focus||p.log[0]
+ $('last').innerHTML=e?'<b>上手 · '+title(e.m)+' +'+e.m.gain+'</b>　'+(e.rec||details(e))+(e.m.learn?'　学会变阵 ×1':'')+' ›':'同时凑满两栏 +65，三栏 +160。点击同行可换人。'
+ if(seed===189629&&who===0&&round===0&&s.turn<=2){
+ $('last').textContent=['留马挑战 · 前两手共拿 399 分。现在就拿 217，还是留一栏？','留马挑战 · 目标两手 399 分，已得 '+s.score+' 分。',s.score>=399?'达成！先留雪马，再让雪与青同时归队。':'两手共 '+s.score+' 分。点赛程重开挑战，试试先留雪马。'][s.turn]
+}
+$('give').innerHTML='同行'+(round<3&&p.wins.length&&team.some((x,i)=>who!==i&&!p.sent.length&&(x.rounds[round].s.turn<8||p.wins.some(c=>chance(i,c))))?' · 可派骑':'')
+}
+let winTimer
+function celebrate(e){
+ clearTimeout(winTimer)
+ const mark=$('mark'),v=e.m
+ mark.hidden=true
+ if(v.gates.length<2)return
+ mark.innerHTML='<strong>'+title(v)+'　+'+v.gain+'</strong>'+v.gates.map(pig).join('')+'<div>'+(e.rec||('连归奖励 +'+v.combo+(v.drive?'　主骑引来一匹':'')))+'</div>'
+ mark.hidden=false
+ mark.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],180)
+ winTimer=setTimeout(()=>mark.hidden=true,2550)
+}
+$('scene').innerHTML=vista()
+start()
+
+</script></body></html>
