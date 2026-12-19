@@ -5,6 +5,7 @@ article{padding:5px 14px 10px}#command,#talent{font-size:13px}#talent{font-weigh
 @media(min-width:600px){body{padding:14px}}@media(max-width:420px){article{padding:4px 9px 6px}nav{font-size:13px;padding:3px 5px}.pen{padding:6px 5px}#horses,#pens{gap:4px}.pen b{font-size:14px}.pen small{font-size:11px}#command,#talent{font-size:12px}button{padding:7px 5px}.row{font-size:14px}#hint{font-size:14px}.arrange{grid-template-columns:1fr}}@media(max-height:730px){#banner{aspect-ratio:5;overflow:hidden}#scene{inset:-15% 0}#last{min-height:26px}#next{padding-top:4px}#aid{margin:0}#go{padding:6px}}
 #mark{position:absolute;inset:0;z-index:1;pointer-events:none;text-align:center;background:linear-gradient(90deg,#0b3036e0,#214345ee,#0b3036d9);padding:10px 6px;color:#ffebaf;font-size:14px;align-content:center;text-shadow:none}#mark strong{font: bold 24px Georgia,serif;margin-right:8px;color:#ffdb7d}#mark div{font-size:13px;margin-top:2px}#mark i{vertical-align:3px}#banner{overflow:hidden}.call small{color:#18433e}button.gold small{color:#5a4013}#last{min-height:48px}
 @media(max-width:360px){.pen b{font-size:12px;white-space:nowrap}.pen i{display:none}.pen header{gap:1px}.counts{font-size:12px}.counts b{font-size:11px}.label small{display:none}.label b{font-size:16px}.label h1{font-size:22px}.label{font-size:12px}#hint{font-size:13px}#aid button{font-size:13px}#mark div{font-size:11px}#mark strong{font-size:18px}nav{font-size:12px}}
+textarea{width:100%;font:14px/1.45 monospace;resize:none;height:90px;padding:9px;border:1px solid #c4ab88;background:#fff9e7;overflow-wrap:anywhere;border-radius:7px}.pass{color:#0e5858;font-size:13px}dialog header{flex-wrap:wrap}
 </style></head><body><main>
 <nav><button id="actor" onclick="social()"></button><button id="round" onclick="schedule()"></button><button onclick="help()">规则</button></nav>
 <div id="banner"><div id="mark" hidden></div><div id="scene"></div><div class="label"><small>王家马赛</small><h1>万马归城</h1>本场 <b id="points"></b><span id="total"></span></div></div>
@@ -204,8 +205,9 @@ let team,who,round,cut,assist,custom,feed,seed,guide,focus,muted=true,ctx,view
 const me=()=>team[who],cur=()=>me().rounds[round],hand=(p=cur())=>p.d[p.s.turn]
 const name=i=>N[i],pct=r=>+(r/100).toFixed(2)+'%',pig=(c)=>'<i class="c'+c+'">'+C[c]+'</i>'
 const btn=(txt,fn,cls='',off=false)=>'<button class="'+cls+'" onclick="'+fn+'" '+(off?'disabled':'')+'>'+txt+'</button>'
-function start(fixed=true,lv=1){
- seed=fixed?121337:Math.floor(Math.random()*2e9);guide=fixed;feed=[];focus=null
+function start(fixed=true,lv=1,initial){
+ trail=''
+ seed=initial??(fixed?121337:Math.floor(Math.random()*2e9));guide=fixed;feed=[];focus=null
  team=N.map((n,i)=>({level:i===0?lv:i===1?0:2,rounds:crown.map((_,r)=>({
   s:H.init(i===0?lv:i===1?0:2,r===4?2:0),d:H.deck(seed+17239*(r+5*i),fixed&&r===0&&i!==2),wins:[],sent:[],offers:[],wish:-1,record:[0,0,0],log:[],perm:0,extra:r===4
  }))}))
@@ -245,6 +247,7 @@ function sound(n){
 const title=m=>['收马','单栏归队','双归','三归'][m.gates.length]
 function commit(silent=false){
  let p=cur(),m=candidate(assist);if(!m)return
+ if(!silent)recordAction(cut+10*(assist+1))
  let base=candidate(),gift=assist<0?null:p.offers.splice(assist,1)[0]
  let s=p.s,rec=gift?name(gift.from)+' 赶回'+C[gift.c]+'马，'+title(base)+'变'+title(m)+'，此手多得 '+(m.gain-base.gain)+' 分':''
  if(gift){feed.unshift(name(who)+' · '+crown[round]+' · '+rec);p.wish=-1}
@@ -272,21 +275,22 @@ function dispatch(to,c,silent=false){
  if(round>2||to===who||p.sent.length||!p.wins.includes(c))return
  if(q.s.turn===8){
  let b=chance(to,c);if(!b)return
+ if(!silent)recordAction(40+to*3+c)
  q.record=b.record;q.replayed=true;p.sent.push(to)
  let note=name(who)+' 用'+C[c]+'骑帮'+name(to)+'重演第'+q.log[b.j].num+'手，队伍 +'+b.diff+'，个人分不变'
- feed.unshift(crown[round]+' · '+note);draw();social();return
+ feed.unshift(crown[round]+' · '+note);if(!silent){draw();social()}return
  }
- p.sent.push(to);q.offers.push({from:who,c});feed.unshift(name(who)+' 在'+crown[round]+'派'+B[c]+'骑手去帮 '+name(to))
+ if(!silent)recordAction(40+to*3+c);p.sent.push(to);q.offers.push({from:who,c});feed.unshift(name(who)+' 在'+crown[round]+'派'+B[c]+'骑手去帮 '+name(to))
  if(!silent){draw();social()}
 }
-function signal(i){cur().wish=cur().wish===i?-1:i;draw();social()}
+function signal(i){recordAction(37+i);cur().wish=cur().wish===i?-1:i;draw();social()}
 function social(){
  let p=cur(),off=round>2
- showPanel('同行驿站', '<p>三人同机轮流操作。点名字换位，队友的选择会保留。'+(off?'加赛只计个人分，不派骑。':'每人每场只能派出一骑，选好对象和颜色。队友完赛后，可重演一次双归变三归，只增团体分。自己带满过哪一栏，就能派哪色骑手。')+'</p>'+
+ showPanel('同行驿站', '<p>点名字同机换位，或复制接力链接交给下一位。'+(off?'加赛只计个人分，不派骑。':'每人每场只能派出一骑，选好对象和颜色。队友完赛后，可重演一次双归变三归，只增团体分。自己带满过哪一栏，就能派哪色骑手。')+'</p>'+
  (!off?'<b>我想要的援骑</b><div class="row">'+C.map((x,c)=>btn(x+'骑'+(p.wish===c?' ✓':''),'signal('+c+')',p.wish===c?'active':'')).join('')+'</div>':'')+
  team.map((x,i)=>{
  let q=x.rounds[round],locked=off||who===i||p.sent.length>0
- return '<section><header>'+btn(name(i)+(who===i?' · 当前':' ↗'),'select('+i+','+round+')','person')+'<small>'+T[x.level]+' · '+q.s.turn+'/8手 · '+q.s.score+'分</small></header>'+
+ return '<section><header>'+btn(name(i)+(who===i?' · 当前':' ↗'),'select('+i+','+round+')','person')+btn('传链接','share('+i+')','pass')+'<small>'+T[x.level]+' · '+q.s.turn+'/8手 · '+q.s.score+'分</small></header>'+
  '<p>'+C.map((y,j)=>pig(j)+q.s.pens[j]+'/5').join('　')+(q.wish>=0?'　需要'+C[q.wish]+'骑':'')+'</p>'+
  (q.offers.length?'<small>待命　'+q.offers.map(z=>name(z.from)+'的'+C[z.c]+'骑').join('、')+'</small>':'')+
  (locked?(p.sent.includes(i)?'<p>已派骑</p>':''):'<div class="row">'+(p.wins.length?p.wins.map(c=>{let h=promptFor(i,c);return h?btn('派'+C[c]+'骑给'+name(i)+'<br><small>'+h+'</small>','dispatch('+i+','+c+')',q.wish===c?'gold':''):''}).join('')||'<small>已完赛，没有可提升的重演机会。</small>':'本场先独立凑满一栏，即可派骑。')+'</div>')+'</section>'
@@ -300,8 +304,8 @@ function formation(){
  '<h3>临场变阵</h3><p>本场第一次恰好单栏归队，获得一次任选三匹。礼包场额外增加两次。试验开关可在尚未出发时切换，测试能否临时拼出双归。</p>'+
  btn(p.extra?'取消模拟特权':'模拟特权 · 变阵 +2','extra()',p.extra?'active':'',!!s.turn)+'<p>仅供测试，不会付费。当前剩余 '+s.free+' 次。</p>','form')
 }
-function arrange(i){let p=cur();if(p.s.turn)return;p.perm=i;p.s=H.init(me().level,p.extra?2:0,orders[i].map(j=>H.sets[me().level][j]));draw();formation()}
-function extra(){if(cur().s.turn)return;cur().extra=!cur().extra;arrange(cur().perm)}
+function arrange(i,skip=false){let p=cur();if(p.s.turn)return;if(!skip)recordAction(30+i);p.perm=i;p.s=H.init(me().level,p.extra?2:0,orders[i].map(j=>H.sets[me().level][j]));draw();formation()}
+function extra(){if(cur().s.turn)return;recordAction(36);cur().extra=!cur().extra;arrange(cur().perm,true)}
 function tally(x){return x.rounds.reduce((v,p,j)=>v+(j>=3?Math.round((j===3?.10:.12)*p.s.score):p.s.score),0)}
 function relay(records){
  return orders.map(o=>({o,val:o.reduce((v,i,c)=>v+records[i][c],0)})).sort((a,b)=>b.val-a.val)[0]
@@ -340,7 +344,7 @@ function historyPanel(){
 }
 function details(e){let m=e.m;return '收马 '+(60+(m.idx>=0?20:0)+(m.drive?20:0))+'　归队 '+m.gates.length*40+'　王令 '+(m.gates.includes(e.ord)?50:0)+'　骑士 '+m.stat+'　连归 '+m.combo}
 function help(){
- showPanel('如何赶马','<h3>圈三匹，同色满五归队</h3><p>点马群或左、中、右队切换。圈内有两匹以上主骑色，主骑额外引来一匹同色。每匹 20 分，满五匹再加 40 分，多余留到下一手。每两手一换的王令颜色归队再加 50 分。每色小计按本栏骑士加成，独立四舍五入。</p><h3>留一手，等双归</h3><p>一手同时满两栏另加 65 分，满三栏另加 160 分。首次只满一栏，学会一次变阵，可跳过中间的马任挑三匹。末手后余马不另计。</p><h3>借一骑，接成第三栏</h3><p>在同行驿站换人、点名派骑。派出的颜色必须由自己圈的三匹完成过归队。援骑能从圈外赶回同色一匹，仅限正好让另一栏满五、单归变双归或双归变三归时使用。每手限一骑，全场只能派给一位队友一次。队友完赛后可用自己的派骑机会将对方一手未借骑的双归重演为三归，只提升团体分，每人最多被重演一次。</p><p>本地同机轮流试玩，首局诺拉已完成第一手并派赤骑。刷新重开，无联网和真实支付。</p>'+btn('查看领骑','formation()')+' '+btn('查看赛程','schedule()'))
+ showPanel('如何赶马','<h3>圈三匹，同色满五归队</h3><p>点马群或左、中、右队切换。圈内有两匹以上主骑色，主骑额外引来一匹同色。每匹 20 分，满五匹再加 40 分，多余留到下一手。每两手一换的王令颜色归队再加 50 分。每色小计按本栏骑士加成，独立四舍五入。</p><h3>留一手，等双归</h3><p>一手同时满两栏另加 65 分，满三栏另加 160 分。首次只满一栏，学会一次变阵，可跳过中间的马任挑三匹。末手后余马不另计。</p><h3>借一骑，接成第三栏</h3><p>在同行驿站换人、点名派骑。派出的颜色必须由自己圈的三匹完成过归队。援骑能从圈外赶回同色一匹，仅限正好让另一栏满五、单归变双归或双归变三归时使用。每手限一骑，全场只能派给一位队友一次。队友完赛后可用自己的派骑机会将对方一手未借骑的双归重演为三归，只提升团体分，每人最多被重演一次。</p><p>可同机换人，也可在同行页点传链接，异步接力，首局诺拉已完成第一手并派赤骑。刷新回到打开链接时的进度。没有实时同步或真实支付。</p>'+btn('查看领骑','formation()')+' '+btn('查看赛程','schedule()'))
 }
 
 ;
@@ -399,6 +403,66 @@ function celebrate(e){
  winTimer=setTimeout(()=>mark.hidden=true,2550)
 }
 $('scene').innerHTML=vista()
-start()
+
+;
+// The fragment holds validated game actions only. It never grants account access.
+let trail='',replaying=false
+const alphabet='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
+function recordAction(code){if(!replaying)trail+=alphabet[5*who+round]+alphabet[code]}
+function ticket(i=who){
+ return '#run1.'+(guide?'s':seed.toString(36))+'.'+meLevel()+'.'+alphabet[5*i+round]+'.'+trail
+}
+function meLevel(){return team[0].level}
+function linkFor(i){return 'https://yexiaotingonemt-jpg.github.io/royal-herd/'+ticket(i)}
+function share(i=who){
+ if(trail.length>2400){showPanel('接力记录已满','这一局操作过多，请继续同机试玩。');return}
+ showPanel('接力给'+name(i),'<p>一人玩完把最新链接交给下一位，可换手机接着玩。打开后先控制'+name(i)+'，也可以切换角色。</p><textarea aria-label="接力链接" id="urlbox" readonly></textarea><div class="row">'+btn('复制链接','copyTicket()','gold')+btn('返回同行','social()')+'</div><p id="copynote">这是存档副本。不会实时同步，分头玩出的成绩无法合并。请只转发最新一棒。</p><small>链接只含本局操作。拿到链接的人可以查看三位角色的试玩进度。手机若打开了首页，请把完整链接粘贴到浏览器。</small>')
+ $('urlbox').value=linkFor(i)
+}
+async function copyTicket(){
+ const b=$('urlbox');b.focus();b.select();b.setSelectionRange(0,b.value.length)
+ let ok=false
+ try{await navigator.clipboard.writeText(b.value);ok=true}catch{try{ok=document.execCommand('copy')}catch{}}
+ $('copynote').textContent=ok?'已复制。把链接发给下一位，等对方把新链接传回来。':'长按上方文字，选择全部并复制。'
+}
+function restore(){
+ const str=location.hash
+ if(!str){start();return}
+ const m=/^#run1\.([a-z0-9]{1,7})\.([0-2])\.([0-9a-e])\.([0-9a-zA-Z_-]{0,2400})$/.exec(str)
+ try{
+ if(!m||m[4].length%2)throw Error()
+ const initial=m[1]==='s'?121337:parseInt(m[1],36),v=alphabet.indexOf(m[3])
+ replaying=true
+ start(m[1]==='s',Number(m[2]),initial)
+ for(let n=0;n<m[4].length;n+=2){
+ let z=alphabet.indexOf(m[4][n]),op=alphabet.indexOf(m[4][n+1])
+ if(z>=15||op>48)throw Error()
+ who=Math.floor(z/5);round=z%5;let p=cur()
+ if(op<30){
+ cut=op%10;assist=Math.floor(op/10)-1
+ if(!candidate(assist))throw Error()
+ commit(true)
+ }else if(op<37){
+ if(p.s.turn)throw Error()
+ if(op===36)p.extra=!p.extra
+ else p.perm=op-30
+ p.s=H.init(me().level,p.extra?2:0,orders[p.perm].map(j=>H.sets[me().level][j]))
+ }else if(op<40)p.wish=p.wish===op-37?-1:op-37
+ else{
+ const before=p.sent.length;dispatch(Math.floor((op-40)/3),(op-40)%3,true)
+ if(p.sent.length!==before+1)throw Error()
+ }
+ }
+ trail=m[4];replaying=false;select(Math.floor(v/5),v%5)
+ let p=cur()
+ if(hand()&&p.offers.length){
+ let opts=H.moves(p.s,hand(),p.offers.map(z=>z.c)).filter(z=>z.aid>=0&&z.cut<3).sort((a,b)=>b.gain-a.gain)
+ if(opts.length)switchCut(opts[0].cut)
+ }
+ $('last').textContent='已接棒 · '+name(who)+'　玩完点「同行」传出新链接。'
+ }catch{replaying=false;start();showPanel('接力链接不完整','请让上一位重新复制完整链接。当前为新开的示例局。')}
+}
+window.addEventListener('hashchange',restore)
+restore()
 
 </script></body></html>
