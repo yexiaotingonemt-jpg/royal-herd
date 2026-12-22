@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#081d2d"><title>双帆夺宝 · 海上王冠</title>
+<style>
+:root{--ink:#0b2233;--a:#ffcf65;--b:#79d9ff;--fg:#fff4d9;--muted:#b6ced6;--line:#ffffff24;--mint:#83efcf;--font:system-ui,"Microsoft YaHei",sans-serif;--title:"Songti SC",STSong,SimSun,serif}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{background:radial-gradient(ellipse at 50% 25%,#19475a,#061621 76%);color:var(--fg);font:15px/1.5 var(--font);margin:0;min-height:100dvh}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;font-weight:600;border:1px solid #ffffff2b;background:#204156;border-radius:10px;padding:9px;touch-action:manipulation}button:hover:enabled{filter:brightness(1.15)}button:disabled{cursor:default;opacity:.48}button:active:enabled{filter:brightness(.94)}button:focus-visible,summary:focus-visible{outline:3px solid #fff9aa;outline-offset:-3px}svg{width:100%;display:block}b{color:#ffdf95}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--title)}h1{letter-spacing:4px;font-size:clamp(24px,7vw,35px);color:#fff0bb;text-shadow:0 3px 0 #543d27,0 0 18px #052132}h2{font-size:21px}h3{font-size:18px;color:#ffde96}small,.small{font-size:13px;color:var(--muted);font-weight:400}main{background:linear-gradient(#102d43,#0b2234);max-width:530px;margin:auto;box-shadow:0 24px 62px #0006;padding-bottom:env(safe-area-inset-bottom)}.hero{height:clamp(88px,24vw,126px);position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;padding:0 4.4%}.hero .bg{position:absolute;inset:0;z-index:-1;overflow:hidden}.bg svg{height:100%}.hero p{font-size:12px;color:#ffdc91;letter-spacing:.1em}.hero button{font-size:13px;background:#0d253ae8;padding:7px 11px;border-color:#e5c697b0;border-radius:20px;align-self:flex-start;margin-top:12px}.hero strong{font-family:var(--font);font-size:13px;letter-spacing:.1em}
+.row,.between{display:flex;gap:7px;align-items:center}.row>*{flex:1;min-width:0}.between{justify-content:space-between}.tabs{padding:5px 10px;background:#071a2bd9}.tabs button{color:#a8c8d5;font-size:13px;white-space:nowrap;background:transparent;border-color:transparent;padding:5px 0}.tabs button.on{background:#22475a;color:#ffe6a5;border-color:#ebba6b93}.tabs span{color:#98eed5}.hud{padding:7px 13px;font-size:13px}.hud .amt{font:700 23px/1.1 Georgia,serif;color:var(--a);font-variant-numeric:tabular-nums}.coin{display:inline-block;width:.84em;height:.84em;vertical-align:baseline;margin-right:.18em;border-radius:50%;background:linear-gradient(135deg,#fff8aa,#ffc345 50%,#cc660e);border:1px solid #f9d06e;box-shadow:inset 0 0 0 1.7px #d28d22,0 1px 1px #350f00}.hud button{font-size:13px;padding:0;border:0;background:transparent}.hud em{font-style:normal;color:var(--mint)}.pad{padding:0 10px}#map{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);aspect-ratio:1;overflow:hidden;background:#114e65;border-radius:16px;box-shadow:0 0 0 1px #cfa966d9,0 0 0 4px #6e5c4880,0 6px 16px #0003;user-select:none;container-type:inline-size}.waves,.trails,.fleets{position:absolute;inset:0;pointer-events:none}.waves{z-index:-1}.trails{z-index:1}.fleets{z-index:4}.boat{position:absolute;width:16.6667%;aspect-ratio:1;display:grid;place-content:center;filter:drop-shadow(0 3px 2px #001b35);transition:left .24s ease-out,top .24s ease-out;pointer-events:none}.boat svg{width:15.4cqw;filter:drop-shadow(0 1px 2px #244657)}.boat span{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:2.8cqw;white-space:nowrap;background:#082437;padding:0 4px;border-radius:8px;color:var(--a);border:1px solid currentColor;line-height:1.16}.boat.b span{color:var(--b)}.boat.faded{transform:scale(.67) translate(23%,-21%);opacity:.96}.boat.smallship{transform:scale(.69) translate(-25%,12%)}.boat.focus svg{animation:rock 3s ease-in-out infinite}.boat.b svg{scale:-1 1}.square{padding:0;background:none;border:0;border-radius:10px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:0;min-width:0;isolation:auto}.square .pic{width:11.1cqw;position:relative;z-index:2;filter:drop-shadow(0 1.3px 1px #092133)}.square .price{margin-top:-1.25cqw;position:relative;z-index:2;font:700 3.55cqw/1.08 Georgia,serif;color:#fff0c3;min-width:7.7cqw;padding:0 .62cqw .24cqw;border-radius:8px;background:#082d42e6;box-shadow:0 1px 0 #60aaa788}.square .price .coin{font-size:74%}.square.taken .pic{opacity:.16;filter:grayscale(.7)}.square.taken .price{opacity:0}.square.chest:not(.taken){background:radial-gradient(#ffbc477d,transparent 71%)}.square.chest:not(.taken) .pic{filter:drop-shadow(0 0 4px #ffa636bd)}.chest .price{color:#ffde65;background:#412d21}.square.next:before{content:"";position:absolute;inset:3px;border-radius:9px;background:#efa92429;box-shadow:inset 0 0 14px #ffe46c66;outline:2px solid var(--a);z-index:1}.blue .square.next:before{outline-color:var(--b);background:#93d9ff22;box-shadow:inset 0 0 12px #99ebff80}.square.next .price{background:var(--a);color:#412d1b}.blue .square.next .price{background:var(--b);color:#0b2438}.square.next.taken .price{opacity:1;z-index:3}.port{font-size:8cqw;color:#92c6c783}.mark{position:absolute;z-index:3;right:1px;top:2px;border-radius:7px;font:600 2.6cqw/1.3 var(--font);padding:1px 3px;color:#072232;background:var(--a);box-shadow:0 1px 4px #001a2b}.mark.b{background:var(--b)}.mark.req{background:#fff0b1;right:auto;left:1px}.routecircle{fill:#123045}.earn{position:absolute;z-index:9;pointer-events:none;color:#ffec94;font-weight:800;text-shadow:0 1px 4px #202834;transform:translate(-50%,-50%);animation:float .95s forwards}
+.shipbar{margin:10px 0 6px}.shipbar button{padding:5px 4px;align-items:center;display:flex;gap:4px;justify-content:center;background:#0b2034;color:#c1d7df;font-size:14px}.shipbar .on{border-color:var(--a);background:#59422c;color:#ffdd89}.shipbar .on.b{border-color:var(--b);background:#174963;color:#b9eaff}.shipbar svg{width:29px}.shipbar small{color:inherit;font-size:12px}.guide{min-height:49px;font-size:14px;line-height:1.55;padding:4px 6px;color:#d1e8ed;display:flex;flex-direction:column;justify-content:center}.tools{padding:4px 0 9px;display:grid;grid-template-columns:1fr 1fr 1.65fr;gap:7px}.tools button{padding:10px 3px;white-space:nowrap;font-size:14px}.primary{background:linear-gradient(#ffe8a2,#edb54e);color:#392205;border:1px solid #ffdb8b;box-shadow:0 3px #966226}.primary b{color:inherit}nav{display:flex;align-items:center;border-top:1px solid var(--line);background:#081e30;padding:4px}nav button{flex:1;font-size:14px;padding:7px 2px;background:none;border:0;color:#c8dae2}nav button:first-child{color:var(--a)}
+dialog{max-width:min(94vw,490px);width:100%;max-height:91dvh;padding:0 15px 18px;background:linear-gradient(160deg,#183c50,#0b2134);border:1px solid #b69d68;color:var(--fg);border-radius:17px;box-shadow:0 15px 60px #0007}dialog::backdrop{background:#021320ba;backdrop-filter:blur(3px)}dialog header{position:sticky;top:0;background:#173749;z-index:5;padding:13px 0;margin-bottom:12px;border-bottom:1px solid var(--line)}dialog p{font-size:14px;margin:7px 0;color:#d5e7ed}dialog .row button{padding:8px 4px;font-size:14px}dialog h3{margin-top:14px}dialog button.on{border-color:#ffcf65;color:#ffe4a5;background:#5a462e}.line{padding:10px 0;border-top:1px solid var(--line)}.btn,.pick{display:block;width:100%;margin:9px 0}.pick{text-align:left}.pick small{display:block}.mini{padding:5px 9px;font-size:13px}.log{background:#061c2e8f;border:1px solid #53839952;padding:10px;border-radius:10px;margin:10px 0;font-size:14px}.mint{color:var(--mint)}.muted{color:var(--muted)}.icon{width:36px;flex:0 0 36px}details{border-bottom:1px solid var(--line);padding:9px 0}summary{font-size:15px;color:#ffe1a4;cursor:pointer}textarea{background:#0b2233;width:100%;border:1px solid var(--line);font-size:13px;border-radius:8px;overflow-wrap:anywhere}.thewin{text-align:center;font-size:20px;color:#ffe5ab;margin:10px 0}.pennant{display:block;width:115px;margin:auto}.pennant svg{filter:drop-shadow(0 5px 5px #0006)}.myteam{background:#16485a;border-radius:7px;padding-inline:6px}.rock{display:inline-block}
+@keyframes rock{50%{transform:translateY(-1px) rotate(-3deg)}}@keyframes float{0%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -35px}}@media(min-width:750px){main{margin:10px auto;max-width:min(530px,max(408px,calc(100dvh - 360px)));border-radius:19px;overflow:hidden;border:1px solid #355466}.hero{height:100px}}@media(max-width:355px){.guide{font-size:13px}.shipbar button{font-size:13px}.shipbar small{font-size:11px}.shipbar svg{width:24px}.pad{padding:0 8px}.tools button,nav button{font-size:13px}.hud{font-size:12px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero p{letter-spacing:.025em;font-weight:600;text-shadow:0 1px 3px #051a27}.hud .row>*{flex:none}.hud .amt{white-space:nowrap}.hud{min-height:45px}.square.drag{touch-action:none}.boat.hiding{transform:translate(-23%,-20%) scale(.59)}.boat.hiding span{display:none}.mark.req{z-index:5}.btn:disabled{font-size:14px}.msg{color:#88e2cc}.amt b{font-size:15px}.guide{min-height:54px}.square.chest.onboat .price{z-index:5}.square.chest.onboat .pic{transform:scale(.67) translate(30%,10%)}.square.next.taken .price{z-index:5}.vivid{color:#98e9d1}.spark{animation:twinkle .55s ease-out forwards;position:absolute;z-index:8;pointer-events:none;left:0;top:0;border-radius:50%;background:#fff3a8;box-shadow:0 0 6px #ffc657;width:6px;height:6px}@keyframes twinkle{to{translate:var(--dx) var(--dy);opacity:0;scale:.4}}@media(max-width:355px){.hero p{font-size:11px}.guide{min-height:50px}.hud button{font-size:12px}.hud{min-height:39px}.hud .amt{font-size:20px}}
+.pennant svg{max-height:112px}.hud button{font-size:13px}#dlg .between span{min-width:0}@media(max-width:360px){#dlg .between{font-size:13px}#dlg .between span{font-size:12px}}.guide{overflow-wrap:break-word}</style></head><body><main><div class="hero"><div id="scene" class="bg"></div><div><p>双人合作 · 金币最多的队伍夺冠</p><h1>双帆夺宝</h1></div><button onclick="rules()">玩法说明</button></div>
+<div id="tabs" class="tabs row"></div><div id="hud" class="hud between"></div><div class="pad">
+<div id="map" aria-label="六行六列海图"><div class="waves" id="sea"></div><div class="trails" id="track"></div><div class="fleets" id="fleets"></div></div>
+<div class="shipbar row" id="ships"></div><div class="guide" aria-live="polite" id="hint"></div><div class="tools" id="actions"></div></div>
+<nav><button onclick="share()">邀请队友</button><button onclick="roster()">派骑士</button><button onclick="rank()">排行榜</button><button onclick="rewards()">奖励</button><button onclick="menu()">重开</button></nav>
+</main><dialog id="dlg"></dialog><script>
+const Isles=(()=>{
+const S=6,ports=[12,23],cells=Array.from({length:36},(_,i)=>i),caps=[6,7,8],names=['珊瑚湾','白鲸海峡','落日群岛']
+const dist=(i,j)=>Math.abs(i%6-j%6)+Math.abs(Math.floor(i/6)-Math.floor(j/6))
+const near=cells.map(i=>cells.filter(j=>dist(i,j)===1))
+const random=key=>()=>((key=(Math.imul(key,1664525)+1013904223)>>>0)/4294967296)
+const mix=n=>{n=Math.imul(n^(n>>>16),0x7feb352d);n=Math.imul(n^(n>>>15),0x846ca68b);return (n^n>>>16)>>>0}
+function shuffle(a,r){for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const attributes=['武力','智力','统率'], kinds=['海盗船','商港','城堡'], jobs=['海军统帅','贸易大臣','守城公爵']
+const bases=[[625,256,81],[10000,4096,1296],[50625,28561,10000]]
+const gift=a=>Math.min(15,Math.round(a**.25))
+function map(seed,stage,boxes=[120,145,165]){
+ let r=random(mix(seed+stage*194633)),max=caps[stage],pool=cells.filter(i=>!ports.includes(i))
+ let choices=pool.filter(i=>ports.every(h=>dist(i,h)<=max-1)&&i%6>0&&i%6<5)
+ let vaults
+ for(let j=0;j<120;j++){
+  vaults=shuffle(choices.slice(),r).slice(0,3)
+  if(vaults.every((p,t)=>vaults.slice(0,t).every(q=>dist(p,q)>=2))&&Math.max(...vaults.map(i=>Math.floor(i/6)))-Math.min(...vaults.map(i=>Math.floor(i/6)))>=2)break
+ }
+ let loot=shuffle(Array.from({length:31},(_,i)=>[10,15,20,25,30,35,40,50,65,80][i%10]),r)
+ let types=shuffle(Array.from({length:31},(_,i)=>i%3),r)
+ let tiles=cells.map(i=>{
+ let v=vaults.indexOf(i)
+ if(v>=0)return {v,raw:boxes[v],k:3}
+ if(ports.includes(i))return {v:-1,raw:0,k:-1}
+ return {v:-1,raw:loot.pop(),k:types.pop()}
+ })
+ return {seed,stage,max,tiles,vaults}
+}
+function chart(m,team=[0,1],levels=[1,1],focus=[0,1]){
+ let power=team.map((a,j)=>bases[levels[j]][(a+3-focus[j])%3])
+ let perk=[0,0,0];team.forEach((k,j)=>perk[k]+=gift(power[j]))
+ let price=m.tiles.map(z=>z.raw+(perk[z.k]||0))
+ return {...m,price,team,power,levels,focus,perk}
+}
+const empty=()=>[[ports[0]],[ports[1]]]
+const dock=(b,p)=>b.contract&&p.length===b.max+1&&b.tiles[p.at(-1)].k===b.stage?b.contract:0
+function result(b,paths){
+ let flags=Array(36).fill(0)
+ for(let s of [0,1])for(let i of paths[s])flags[i]|=1<<s
+ let values=flags.map((x,i)=>x&&(b.tiles[i].v<0||x===3)?b.price[i]:0)
+ let total=values.reduce((v,x)=>v+x,0)
+ let treasure=b.vaults.reduce((v,i)=>v+values[i],0)
+ let delivery=paths.map(p=>dock(b,p))
+ return {flags,values,total:total+delivery[0]+delivery[1],treasure,delivery}
+}
+const add=(r,x)=>r.map((p,j)=>x[j]?p.concat(x[j]):p)
+function can(b,p,j,extra=0){return p.length<=b.max+extra?near[p[p.length-1]].filter(i=>!p.includes(i)&&!ports.includes(i)):[]}
+function check(b,r,ext=[0,0]){
+ return Array.isArray(r)&&r.length===2&&r.every((p,j)=>Array.isArray(p)&&p[0]===ports[j]&&p.length<=b.max+ext[j]+1&&new Set(p).size===p.length&&p.slice(1).every((i,t)=>!ports.includes(i)&&near[p[t]]?.includes(i)))
+}
+function lists(b,side,extra=0){
+ let res=[],p=[ports[side]],seen=new Set(p)
+ function rec(i,mask,v){
+  let go=false
+  if(p.length<=b.max+extra)for(let j of near[i])if(!seen.has(j)&&!ports.includes(j)){
+   go=true;p.push(j);seen.add(j)
+   let k=b.tiles[j].v
+   rec(j,k<0?mask:mask|(1<<k),v+(k<0?b.price[j]:0))
+   seen.delete(j);p.pop()
+  }
+  if(!go)res.push({mask,v:v+dock(b,p),p:p.slice()})
+ }
+ rec(ports[side],0,0);return res
+}
+function bestSide(b,side,other,extra=0,mode='best',target=-1){
+ let q=lists(b,side,extra),best=-1,p
+ let gain=b.price.map((v,i)=>b.tiles[i].v<0?(other.includes(i)?0:v):(other.includes(i)?v:0))
+ for(let row of q){
+  let a=row.p,score=a.reduce((v,i)=>v+gain[i],0)
+  score+=dock(b,a)
+  if(mode==='solo')score=row.v
+  if(mode==='aim')score+=(a.includes(target)?999:0)
+  if(score>best){best=score;p=a}
+ }
+ return p
+}
+function greedy(b,j,other=[],e=0){
+ let p=[ports[j]]
+ let gain=i=>b.tiles[i].v<0?(other.includes(i)?0:b.price[i]):other.includes(i)?b.price[i]:0
+ for(let l=0;l<b.max+e;l++){
+ let a=can(b,p,j,e)
+ if(!a.length)break
+ p.push(a.sort((x,y)=>gain(y)-gain(x))[0])
+ }
+ return p
+}
+function plan(b,rule,e=[0,0]){
+ let v=b.vaults[2],r=empty()
+ if(rule==='grab'||rule==='solo')return [0,1].map(j=>rule==='grab'?greedy(b,j,[],e[j]):bestSide(b,j,[],e[j],'solo'))
+ if(rule==='chase'){
+  for(let j of [0,1]){
+   let p=r[j]
+   while(!p.includes(v)){
+    let a=can(b,p,j,e[j]).filter(i=>dist(i,v)<dist(p.at(-1),v))
+    if(!a.length)break
+    p.push(a.sort((x,y)=>b.price[y]-b.price[x])[0])
+   }
+   while(true){
+    let a=can(b,p,j,e[j]);if(!a.length)break
+    p.push(a.sort((x,y)=>b.price[y]-b.price[x])[0])
+   }
+  }
+  return r
+ }
+ r[1]=rule==='basic'?greedy(b,1):bestSide(b,1,[],e[1],rule==='aim'||rule==='pair'?'aim':'best',v)
+ r[0]=rule==='basic'?greedy(b,0,r[1],e[0]):bestSide(b,0,r[1],e[0])
+ if(rule==='pair')r[1]=bestSide(b,1,r[0],e[1])
+ return r
+}
+return {cells,dock,ports,near,dist,names,caps,map,chart,empty,can,check,result,lists,bestSide,plan,greedy,gift,attributes,kinds,jobs,bases,random,mix}
+})()
+if(typeof module!=='undefined')module.exports=Isles
+
+;
+const Art=(()=>{
+const svg=(v,content,more='')=>'<svg viewBox="'+v+'" aria-hidden="true" '+more+' xmlns="http://www.w3.org/2000/svg">'+content+'</svg>'
+const path=(d,fill,stroke='none',width=1)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round"/>'
+const c=(x,y,r,f,op=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" opacity="'+op+'"/>'
+const g=(body,transform,opacity=1)=>'<g transform="'+transform+'" opacity="'+opacity+'">'+body+'</g>'
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const grad=(id,a,b)=>'<linearGradient id="'+id+'" x2="0" y2="100%"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>'
+function ship(k=0,style=0){
+ let cloth=style?(k===1?['#92f5fc','#ffffff','#197a9a']:['#e86a53','#f6be49','#872845']):k===2?['#242139','#6c3b50','#111928']:k===1?['#46aef5','#ccfaff','#2360bc']:['#ffba36','#ffefae','#cd6627']
+ let [mid,light,deep]=cloth
+ return path('M6 44Q29 47 55 39L48 50Q38 56 17 53Z','#61322d','#132833',2)+path('M8 44L52 40 48 45 13 49Z','#e19a47')+path('M19 48L47 45','#ffdb8d','#ffdb8d',1.5)+
+ path('M33 45V5 M15 43V18 M49 41V14','none','#53372b',2.6)+path('M33 6L48 10 33 13Z',mid,'#f8d69a',1)+
+ path('M15 18Q17 29 7 40L22 39Q27 31 15 18Z',light,'#23353c',1.5)+path('M48 15L59 37 44 37Q50 29 48 15Z',light,'#23353c',1.5)+
+ path('M18 14L45 12Q54 25 44 40L18 43Q27 28 18 14Z',mid,'#202e41',1.8)+
+ path('M20 15L44 13Q47 18 47 21L23 24Z',light)+path('M20 41L44 39Q47 34 47 29L22 32Z',deep)+
+ path('M33 19L36 24 42 26 36 29 33 35 30 30 25 28 30 25Z',k===2?'#ffd18a':'#fff7cd',deep,1)+
+ path('M6 52Q16 58 27 55T53 51 M17 59L39 57','none','#94f3f2',2)
+}
+function island(k,i){
+ let sand=path('M5 44Q3 36 14 35L22 30 46 31Q61 34 59 44Q50 55 24 53Q8 52 5 44Z','#0f5c70','#58c3bc',2)+path('M5 41Q5 35 15 34L20 30 48 29Q61 34 56 43Q41 52 17 47Z','#e6a966','#ffc97e',1.2)+path('M10 38Q22 25 42 29Q56 32 53 39L36 45 18 43Z','#5cb584')
+ if(!k)return g(ship(2),'translate(2,-1) scale(.94)')
+ let tower=path('M6 34L8 14H19L20 34Z','#f8ddac','#523e37',1.2)+path('M13 34V15H19L20 34Z','#bc8364')+path('M5 14L13 1 21 14Z','#a53d3f','#543642',1)+path('M5 14L13 1 11 14Z','#ed885b')+path('M12 23V19','none','#30394c',2)
+ if(k===2)return sand+g(tower,'translate(7,5) scale(.85)')+g(tower,'translate(33,4) scale(.89)')+g(tower,'translate(17,-1) scale(1.12)')+path('M17 42V29H22V33H26V29H31V33H35V29H40V33H46V42Z','#f7cb8b','#80503a')+path('M27 42V37Q31 31 35 37V42Z','#613d43')+c(13,37,5,'#337b64')+c(51,39,4,'#286853')
+ return sand+path('M21 45V23L48 21V41Z','#a66d43','#663b29',1.6)+path('M27 44V22H46V40Z','#ffe2a5')+path('M16 25L25 12H43L55 22Z','#236ea3','#183a50',1.2)+path('M24 24L31 12H36L32 23 M39 23L39 12H43L49 22','#bbecdf')+path('M35 11V4L46 7 35 10Z','#ffe162','#724938')+path('M32 43V30H39V42','#5a4b4a')+path('M15 40Q21 28 13 17','none','#684736',3)+path('M13 20Q5 21 2 28Q1 17 11 16Q4 15 1 18Q3 9 12 13Q10 8 8 7Q15 6 16 13Q22 6 28 13L19 17Q23 17 23 22L16 19','#2c875f','#22534d')+c(46,37,5,'#d5903c')+c(48,36,2,'#ffe495')
+}
+function chest(open){
+ let body=path('M9 24L52 18 56 44 11 53Z','#783720','#562624',2.5)+path('M9 28L51 23 54 41 11 49Z','#c65e28')+path('M40 30L52 25 54 43 43 48Z','#713127')+path('M10 33L53 26M11 50L55 43M16 31L18 48M38 29L41 46','none','#ffd157',3)+path('M24 32L34 30 34 37 26 39Z','#ffde69','#5d3819')+c(30,34,2,'#653122')
+ let lid=path('M7 30L6 20Q6 10 16 10L43 6Q53 6 54 16L55 24Z','#873922','#603620',2.8)+path('M7 23Q6 15 14 13L44 8Q49 8 51 13L43 13 43 20Z','#e67936')+path('M8 23L52 16 M15 28Q11 13 18 10 M38 26Q33 10 41 8M8 30L55 24','none','#ffd772',3)
+ return (open?g(lid,'translate(1,-6)')+repeat(13,j=>c(11+(j*13)%40,24+j%5,5,j%2?'#feb427':'#fff19a'))+body:body+lid)+path('M48 2L50 8 56 10 50 12 48 18 46 12 40 10 46 8Z','#fff6a4')+(open?path('M12 25L27 38 54 9','none','#fffcde',6):'')
+}
+function badge(k,open=0){
+ return svg('0 0 64 60',k===3?chest(open):island(k,0))
+}
+function scene(){
+ let r=Isles.random(12492),d=()=>r()
+ let sky='<defs>'+grad('dawn','#1a465f','#f39968')+grad('ocean','#53acb3','#0d364c')+'<radialGradient id="sun"><stop stop-color="#ffefae"/><stop offset="1" stop-color="#ffb069" stop-opacity="0"/></radialGradient></defs>'
+ sky+=path('M0 0H600V148H0Z','url(#dawn)')+c(438,78,130,'url(#sun)')+c(438,78,37,'#ffe9a6')
+ sky+=repeat(13,i=>{let x=d()*640,y=d()*78;return g(path('M0 5Q16 4 22 0T55 2L85 3 106 6Z','#ffe5cf'),'translate('+x+','+y+')',.17+d()*.25)})
+ sky+=repeat(4,i=>{let y=i*7+64;return path('M0 113 L'+Array.from({length:55},(_,k)=>[k*12,y+d()*18+Math.sin(k*.69+i)*10+20*Math.exp(-Math.pow((k-36)/5,2))].join(' ')).join(' ')+' L640 116 Z',['#aa7873','#936875','#645873','#395773'][i])})
+ sky+=path('M0 103H600V165H0Z','url(#ocean)')+repeat(140,()=>{let x=d()*630,y=103+d()*52;return path('M'+x+' '+y+'h'+(d()*19+3),'none',Math.abs(x-436)<d()*75?'#ffdf95':'#a4e4dd',.25+d()*1.05)})
+ let rock=path('M0 141L7 106 26 93 33 75 59 78 66 63 90 52 128 54 150 151Z','#163b47')+path('M3 126L16 105 40 96 34 115 27 121Z M40 92L47 75 62 71 52 83Z','#327878')+path('M38 74L57 65 69 52 94 43 149 32 139 54 81 60 61 72Z','#396560')
+ let light=path('M63 70L69 21 83 21 89 65Z','#ffdda4','#704b3e')+path('M75 68L76 24 83 21 89 65Z','#bd7757')+path('M67 33L85 32 86 43 66 44Z','#a53b38')+path('M65 20V9L76 2 86 8 87 20Z','#253f53')+path('M68 17V10H83V17Z','#fff7b9')+path('M62 21H90M74 61V55','none','#343546',3)+c(74,14,18,'url(#sun)')
+ sky+=g(rock+light,'translate(492,3)')+g(ship(0),'translate(342,52) scale(1.14)')+g(ship(1),'translate(418,76) scale(.67)')
+ sky+=repeat(7,i=>g(path('M0 0Q6 -2 9 4Q11 -1 18 -1','none','#293c4a',1.6),'translate('+(315+d()*185)+','+(15+d()*43)+') scale('+(d()*.56+.38)+')'))
+ sky+='<defs><linearGradient id="haze"><stop stop-color="#0b2336"/><stop offset=".42" stop-color="#0b2336" stop-opacity=".82"/><stop offset=".72" stop-color="#0b2336" stop-opacity="0"/></linearGradient></defs>'+path('M0 0H600V165H0Z','url(#haze)')
+ return svg('0 0 600 145',sky,'preserveAspectRatio="xMidYMid slice"')
+}
+function sea(){
+ let r=Isles.random(496)
+ let bg='<defs>'+grad('tide','#125e76','#064057')+'</defs>'+path('M0 0H600V600H0Z','url(#tide)')
+ bg+=repeat(260,i=>g(path('M0 0q6 3 12 0t12 0','none',i%3?'#4bc5c9':'#94eff0',1.3),'translate('+r()*600+','+r()*600+') scale('+(.18+r()*.85)+')',.17+r()*.18))
+ bg+=repeat(5,i=>'<path d="M0 '+(100*i+100)+'h600M'+(100*i+100)+' 0v600" stroke="#bdebdc" opacity=".2" stroke-dasharray="4 5" stroke-width="1.6"/>')
+ return svg('0 0 600 600',bg)
+}
+return {ship:(k,style=0)=>svg('0 0 64 62',ship(k,style)),badge,scene,sea}
+})()
+
+;
+const H=Isles,$=s=>document.getElementById(s),copy=o=>JSON.parse(JSON.stringify(o)),S=['金船','蓝船'],D=['新锐','中坚','精英'],all=[0,1,2],key='fleet3-save-1',root='https://yexiaotingonemt-jpg.github.io/royal-herd/fleet/'
+const code=g=>btoa(JSON.stringify(g)).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
+const decode=v=>JSON.parse(atob(v.replaceAll('-','+').replaceAll('_','/')))
+const sum=a=>a.reduce((p,x)=>p+x,0)
+const btn=(t,f,c='',disabled=false)=>'<button onclick="'+f+'" class="'+c+'" '+(disabled?'disabled':'')+'>'+t+'</button>'
+const opt=(t,f,on=false)=>btn(t,f,on?'on':'')
+const row=v=>'<div class="row">'+v+'</div>',line=(l,r)=>'<div class="between line"><span>'+l+'</span><b>'+r+'</b></div>',log=t=>'<div class="log">'+t+'</div>',num=n=>'<i class="coin"></i>'+n,delta=n=>(n>0?'+':'')+n
+const pt=i=>[i%6*100+50,Math.floor(i/6)*100+50],cell=i=>'第'+(1+Math.floor(i/6))+'行第'+(1+i%6)+'列'
+const endOf=p=>p.at(-1),day=()=>G.day,team=()=>G.maps[day()],board=(i=day(),rec=G.maps[i])=>H.chart(H.map(G.seed,i),rec.a,G.lv,G.fc)
+const score=(i=day(),rec=G.maps[i])=>H.result(board(i,rec),rec.p).total
+const high=(i=day())=>G.wins[i]?score(i,G.wins[i]):0,total=()=>sum(all.map(i=>high(i)))
+const maxed=(b,p,j)=>!H.can(b,p[j],j).length
+let G,msg='',model=null,watch=null,drag=null,hold=0,timer=0
+function pop(title,html){
+ $('dlg').innerHTML='<header class="between"><h2>'+title+'</h2>'+btn('关闭','closePop()','mini')+'</header>'+html
+ if(!$('dlg').open)$('dlg').showModal()
+ $('dlg').scrollTop=0
+}
+function closePop(){$('dlg').close()}
+function storeGame(){try{localStorage.setItem(key,JSON.stringify(G))}catch{}}
+function original(seed=2705,lv=[1,1],fc=[0,1]){
+ let maps=all.map(i=>{
+ let a=[...fc],b=H.chart(H.map(seed,i),a,lv,fc)
+ let p=H.empty()
+ p[1]=H.bestSide(b,1,[],0,'aim',b.vaults[2])
+ return {a,p}
+ })
+ return {seed,day:0,side:0,lv,fc,maps,wins:[null,null,null],pin:[-1,-1,-1],rival:null,offer:false}
+}
+function openMap(i,side=0){clearTimeout(timer);closePop();watch=null;G.day=i;G.side=side;msg='';draw();window.scrollTo(0,0)}
+function resetMap(seed,lv=G.lv,fc=G.fc){clearTimeout(timer);
+ closePop();watch=null;G=original(seed,lv,fc);msg='';draw();window.scrollTo(0,0)
+}
+function switchSide(j){if(watch)return;G.side=j;msg='';draw()}
+function step(i){
+ if(watch)return
+ let b=board(),j=G.side,p=team().p,current=p[j],other=p[j^1],a=H.can(b,current,j)
+ if(!a.includes(i)){
+ let tip=H.ports.includes(i)?'起点是码头。点船旁边发光的格子就能出发。':current.includes(i)?'这艘船已经来过这里。想改路，点「撤回」。':!a.length?'这艘船已走完。可以换船、撤回或记下成绩。':'每步只能上下左右走一格。请选择船旁发光的格子。'
+ if(i===endOf(other)){switchSide(j^1);return}
+ if(b.tiles[i].v>=0&&!current.includes(i))tip='这个宝箱有 '+b.price[i]+' 金币。'+(other.includes(i)?'另一艘船已经来过了。':'两艘船都到过才能打开。')+'要从相邻格驶入。'
+ showHint(tip);return
+ }
+ let before=score();current.push(i)
+ let diff=score()-before
+ if(b.tiles[i].v>=0&&diff)burst(i)
+ msg=b.tiles[i].v>=0?(other.includes(i)?'两艘船合开宝箱，拿到 '+diff+' 金币！':'你打开了第一把锁。'+S[j^1]+'再到这里就能拿 '+b.price[i]+' 金币。'):diff?'这步拿到 '+diff+' 金币。':'队友已经拿过这里的金币，你可以从这里经过。'
+ draw()
+ if(diff){
+ let x=$('fleets').appendChild(document.createElement('div'))
+ x.className='earn';x.textContent='+'+diff;x.style.left=(i%6+.5)*100/6+'%';x.style.top=(Math.floor(i/6)+.35)*100/6+'%';setTimeout(()=>x.remove(),950)
+ }
+}
+function burst(i){
+ for(let k=0;k<14;k++){
+ let w=document.createElement('i'),r=k%2?30:40
+ w.className='spark';w.style.left=(i%6+.5)*100/6+'%';w.style.top=(Math.floor(i/6)+.5)*100/6+'%'
+ w.style.setProperty('--dx',Math.sin(k*2*Math.PI/14)*r+'px');w.style.setProperty('--dy',Math.cos(k*2*Math.PI/14)*r+'px')
+ $('fleets').appendChild(w);setTimeout(()=>w.remove(),640)
+ }
+}
+function undo(){if(watch)return;let p=team().p[G.side];if(p.length>1)p.pop();msg='已撤回上一步。';draw()}
+function redraw(){if(watch)return;team().p[G.side]=[H.ports[G.side]];msg='已清空'+S[G.side]+'的航线，另一艘船不变。';draw()}
+function showHint(t){$('hint').innerHTML='<span>'+t+'</span>'}
+function firstHint(b,j,p,left){
+ let other=p[j^1],i=b.vaults.find(v=>other.includes(v)&&!p[j].includes(v))
+ let pin=G.pin[day()]
+ if(pin>=0&&!p[j].includes(pin))return '队友想和你开 '+b.price[pin]+' 的宝箱，已在海图上标出。'
+ if(G.help===day()&&p[j].length===1)return '轮到你画'+S[j]+'的路线。点船边发光的格子，帮队友多拿金币。'
+ if(!j&&p[0].length===1&&G.seed===2705&&!other.includes(13)&&!other.includes(14)&&day()===0&&other.includes(15))return '蓝船已拿到 '+score()+'。点金船右边的 <b>'+b.price[13]+'</b>，再向右两步，合开 <b>165</b> 的宝箱。'
+ if(i!==undefined&&H.dist(endOf(p[j]),i)<=left)return S[j^1]+'已到过 '+b.price[i]+' 的宝箱。'+S[j]+'再到那里，就能拿走金币。'
+ return '点船旁发光的格子拿金币。两个船长都到过同一只宝箱，就能打开它。'
+}
+function paintPath(path,j){
+ let col=j?'#8deaff':'#ffcd56',pts=path.map(i=>pt(i).join(',')).join(' ')
+ return '<polyline points="'+pts+'" fill="none" stroke="#072a3b" stroke-width="13" stroke-linejoin="round" opacity=".63"/><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="6.8" stroke-dasharray="'+(j?'9 9':'15 6')+'" stroke-linecap="round" stroke-linejoin="round"/>'+
+ path.slice(0,-1).map((i,k)=>'<circle cx="'+pt(i)[0]+'" cy="'+pt(i)[1]+'" r="12" class="routecircle" stroke="'+col+'" stroke-width="2"/><text x="'+pt(i)[0]+'" y="'+(pt(i)[1]+6)+'" fill="'+col+'" font-size="17" text-anchor="middle" font-weight="bold">'+(k||'⚓')+'</text>').join('')
+}
+function draw(){
+ storeGame()
+ let m=watch?watch.route:team(),j=G.side,b=board(day(),m),p=m.p,v=H.result(b,p),left=b.max+1-p[j].length,allowed=watch?[]:H.can(b,p[j],j),t=day(),busy=maxed(b,p,j),done=busy&&maxed(b,p,j^1)
+ $('tabs').innerHTML=all.map(i=>btn(H.names[i]+(high(i)?' <span>✓</span>':''),'openMap('+i+')',i===t?'on':'')).join('')
+ $('hud').innerHTML='<div class="row"><span>'+(watch?'航线回放':'本图金币')+'</span><span class="amt">'+num(v.total)+'</span></div>'+btn(watch?'返回我的路线':(total()?'已记录 <em>'+total()+'</em>　›':'三图合计排名　›'),watch?'back()':'rank()')
+ $('map').className=j?'blue':''
+ for(let i of H.cells){
+ let el=$('p'+i),tile=b.tiles[i],vault=tile.v>=0,port=tile.k===-1,active=allowed.includes(i),used=v.flags[i],paid=v.values[i]>0,here=p.some(path=>path.at(-1)===i)
+ let amount=paid&&active?0:b.price[i],mark=''
+ if(vault&&used===0&&active)mark='<span class="mark '+(j?'':'b')+'">等'+S[j^1]+'</span>'
+ if(vault&&used!==3&&used>0)mark='<span class="mark '+(used===1?'':'b')+'">'+(used===1?'金':'蓝')+' ✓</span>'
+ if(!watch&&G.pin[t]===i&&!paid)mark+='<span class="mark req">约</span>'
+ el.className='square'+(active?' next':'')+(paid?' taken':'')+(vault?' chest':'')+(here&&vault&&!paid?' onboat':'')+(i===endOf(p[j])?' drag':'')
+ let label=port?'码头':vault?'双锁宝箱':H.kinds[tile.k]
+ el.setAttribute('aria-label',cell(i)+' '+label+' '+(paid?'已领取':amount+'金币')+(active?' 可走':''))
+ el.innerHTML=port?'':('<span class="pic">'+Art.badge(tile.k,paid)+'</span><span class="price">'+amount+'</span>'+mark)
+ }
+ $('track').innerHTML='<svg viewBox="0 0 600 600">'+paintPath(p[1-j],1-j)+paintPath(p[j],j)+'</svg>'
+ for(let k of [0,1]){
+  let i=p[k].at(-1),boat=$('ship'+k),both=p[k^1].at(-1)===i
+  boat.className='boat '+(k?'b ':'')+(k===j?'focus ':'')+(both?(k===j?'smallship':'faded'):b.tiles[i].v>=0&&!v.values[i]?'hiding':'')
+  boat.style.left=(i%6)*100/6+'%';boat.style.top=Math.floor(i/6)*100/6+'%'
+  boat.innerHTML=Art.ship(k,G.offer&&total()>=1800)+'<span>'+S[k]+'</span>'
+ }
+ $('ships').innerHTML=[0,1].map(k=>btn(Art.ship(k)+S[k]+' <small>'+(maxed(b,p,k)?p[k].length===b.max+1?'走完了':'无路可走':'还可走 '+(b.max+1-p[k].length)+' 步')+'</small>','switchSide('+k+')',(k?'b ':'')+(k===j?'on':''),!!watch)).join('')
+ if(watch){showHint('<b>'+watch.name+'</b>　'+(watch.anim?'两艘船正在出发，看看它们在哪儿一起开箱。':'沿途获得 '+(v.total-v.treasure)+'，合开宝箱获得 '+v.treasure+'。你的路线没有改变。'));$('actions').innerHTML=btn('返回','back()')+btn('再看一次','repeatWatch()','',watch.anim)+btn('我来试试','back()','primary');return}
+ let text=msg
+ if(!left||busy){
+  if(left>0)text='这艘船被自己的航线围住了。可以撤回，换个方向。'
+  else if(done)text=(msg||'两艘船都已走完。')+'本图共 '+v.total+' 金币。'+(high()>v.total?'旧纪录更高，会为你保留。':'可以改路，也可以记下成绩。')
+  else text=(msg||S[j]+'已经走完。')+'现在轮到'+S[j^1]+'。'
+ }else if(!msg||p[j].length===1)text=firstHint(b,j,p,left)
+ else if(j===0&&t===0&&G.seed===2705&&p[0].length===2&&endOf(p[0])===13&&!p[1].includes(14)&&p[1].includes(15))text+='右边只有 '+b.price[14]+'，但再向右一步就能打开 165 的宝箱。'
+ else if(msg.startsWith('这步'))text+=firstHint(b,j,p,left)
+ if(!msg&&G.help===t&&p[j].length===1&&G.pin[t]>=0)text='朋友请你开 '+b.price[G.pin[t]]+' 的宝箱。点'+S[j]+'旁发光的格子，去标着「约」的地方。'
+ showHint(text)
+ $('actions').innerHTML=btn('撤回','undo()','',p[j].length===1)+btn('重画'+S[j],'redraw()','',p[j].length===1)+(done?btn('记下成绩','record()','primary'):busy?btn('换到'+S[j^1],'switchSide('+(j^1)+')','primary'):btn('这步怎么走','helpMove()',''))
+}
+function animate(route,name){
+ clearTimeout(timer);closePop()
+ watch={route:{a:route.a,p:H.empty()},name,full:copy(route),anim:true}
+ draw()
+ function tick(){
+  if(!watch)return
+  let paths=watch.route.p,target=watch.full.p
+  let b=board(day(),watch.route),v=H.result(b,paths)
+  for(let j of [0,1])if(paths[j].length<target[j].length)paths[j].push(target[j][paths[j].length])
+  let z=H.result(b,paths)
+  for(let i of b.vaults)if(z.values[i]&&!v.values[i])burst(i)
+  watch.anim=paths.some((p,j)=>p.length!==target[j].length)
+  draw()
+  if(watch.anim)timer=setTimeout(tick,540)
+ }
+ timer=setTimeout(tick,420)
+}
+function repeatWatch(){if(watch)animate(watch.full,watch.name)}
+function back(){clearTimeout(timer);closePop();watch=null;msg='';draw()}
+function helpMove(){
+ let b=board(),p=team().p,j=G.side,other=p[1-j],now=score()
+ let list=H.can(b,p[j],j).map(i=>{
+ let q=copy(p);q[j].push(i)
+ let d=H.result(b,q).total-now,txt=b.tiles[i].v>=0?d?'一起打开宝箱':'先到宝箱，等队友来':d?H.kinds[b.tiles[i].k]:'队友已经来过'
+ let dir=({1:'右',6:'下','-1':'左','-6':'上'})[i-p[j].at(-1)]
+ return btn('<div class="between"><span>向'+dir+'走 · '+txt+'</span><b>+'+d+' 金币</b></div>','closePop();step('+i+')','pick')
+ }).join('')
+ pop('这一步能拿多少？','<p>点一个方向就会走过去，走完还可以撤回。海图上的金币已包括骑士加成。</p>'+list+'<p>普通格子上的金币全队只能拿一次。宝箱要两艘船都到过才会打开，不用同时到。</p>')
+}
+function init(){
+ $('scene').innerHTML=Art.scene();$('sea').innerHTML=Art.sea()
+ $('fleets').innerHTML='<div id="ship0"></div><div id="ship1"></div>'
+ for(let i of H.cells){let p=document.createElement('button');p.id='p'+i;p.className='square';p.onclick=()=>{if(performance.now()>hold)step(i)};$('map').appendChild(p)}
+ $('map').addEventListener('pointerdown',e=>{
+ if(watch)return
+ let z=e.target.closest('.square')
+ if(z&&z.id==='p'+endOf(team().p[G.side]))drag=e.pointerId
+ })
+ $('map').addEventListener('pointermove',e=>{
+ if(drag!==e.pointerId||watch)return
+ let a=document.elementFromPoint(e.clientX,e.clientY)?.closest('.square')
+ if(a?.classList.contains('next')){step(+a.id.slice(1));hold=performance.now()+400}
+ })
+ for(let event of ['pointerup','pointercancel'])window.addEventListener(event,()=>drag=null)
+}
+
+;
+function rules(){
+ pop('怎样夺得海上王冠？','<p><b>两艘船是一队。三张海图的金币加起来，最多的队伍赢得「黄金舰队」称号。</b></p>'+
+ '<h3>先试着走一步</h3><p>点船旁发光的格子。普通格子上的数字就是你能拿走的金币。每步只能上下左右走一格。同一艘船不能重复走过一个格子，也不能驶进码头。</p>'+
+ '<div class="between">'+['海盗船','商港','城堡','宝箱'].map((v,i)=>'<div style="text-align:center"><div style="width:50px">'+Art.badge(i)+'</div><small>'+v+'</small></div>').join('')+'</div>'+
+ '<h3>为什么要两艘船？</h3><p>普通格子只能拿一次金币，尽量分开走。宝箱正好相反，<b>两艘船都经过它才能拿钱</b>，不必同时到。</p><p>第一次打开时，蓝船已有一条示范路线。点「蓝船」就能改，也可以邀请朋友接手。</p>'+
+ '<details><summary>能走多少步？走错了怎么办？</summary><p>三张图里每艘船分别能走 6、7、8 步。可随时撤回、重画，或换到另一艘船。两艘船都走完，点「记下成绩」。每张图只保留最高成绩。</p></details>'+
+ '<details><summary>什么时候能看到所有条件？</summary><p>出发前就能看三张完整海图。格子上的数字已含骑士加成，走完不会再抽奖。换骑士会立刻重算，改任意一艘船的路线都会影响全队。</p></details>'+
+ '<details><summary>怎么看宝箱还差哪艘船？</summary><p>「蓝 ✓」表示蓝船已经来过，等金船到场。相反，「金 ✓」就是在等蓝船。「约」是队友约你去开的宝箱。</p></details>'+
+ '<details><summary>如何和真人一起玩？</summary><p>点「邀请队友」，选一只想开的宝箱，把链接给朋友。朋友打开后可以重画另一条路线。两人轮流发最新链接，不需要同时在线。</p></details>'+btn('继续航行','closePop()','btn primary'))
+}
+function record(){
+ if(watch)return
+ let t=day(),p=team().p,b=board()
+ if(![0,1].every(k=>maxed(b,p,k)))return
+ let before=high(),v=H.result(b,p)
+ if(v.total>=before)G.wins[t]=copy(team())
+ msg='';draw()
+ let rival=opponents()[0],next=all.find(i=>!G.wins[i]),completed=next===undefined
+ let win=completed&&total()>=rival.value
+ let gap=rival.value-total(),max=high(),title=win?'夺得称号 · 黄金舰队':completed?'三张海图已完成':before<v.total&&before?'刷新本图纪录':'航行结束'
+ let joint=b.vaults.filter(i=>v.flags[i]===3).length
+ let text=joint?'两艘船合开 '+joint+' 只箱子，共拿到 '+v.treasure+' 金币。':'这次没开宝箱。试试让两艘船经过同一只箱子。'
+ let content=(win?'<div class="pennant">'+Art.ship(0,G.offer)+'</div>':'')+'<div class="thewin"><b>'+H.names[t]+'　'+num(v.total)+'</b></div>'+line('沿途金币',v.total-v.treasure)+line('宝箱金币',v.treasure)+log(text)+(win?'<p>你们获得了「黄金舰队」称号。把战绩发给朋友，看看他们能不能用相同的船队超过你们。</p>':'')+(before>v.total?'<p>已保留之前的 '+max+' 金币纪录。</p>':before?'<p>比原纪录多 '+(max-before)+' 金币。</p>':'')+
+ '<p>三张图的最高纪录合计 <b>'+total()+'</b> 金币。'+(win?'你的队伍已登顶！':completed?'再拿 '+(gap+1)+' 金币就能超过第一名。':'每张图都能再试，不会丢掉最高成绩。')+'</p>'
+ pop(title,content+btn(completed?'查看排行榜':'下一张 · '+H.names[next],completed?'rank()':'openMap('+next+')','btn primary')+row(btn('再改一改','back()')+btn('回放这一趟','animate(team(),&quot;我的队伍&quot;)')+btn(win?'挑战好友':'找队友合作',win?'share(true)':'share()'))+(before>v.total?btn('恢复本图最高分路线','restore()','btn'):''))
+}
+function restore(){if(G.wins[day()])G.maps[day()]=copy(G.wins[day()]);back()}
+function opponents(){
+ let list=[['雾港商会','basic'],['白鲸骑士团','chase'],['逐浪号','grab'],['北海双子','pair']].map(([name,kind])=>{
+ let routes=all.map(i=>{let b=H.chart(H.map(G.seed,i),[...G.fc],G.lv,G.fc);return {a:b.team,p:H.plan(b,kind)}})
+ return {name:name+' · 模拟',routes,value:sum(routes.map((v,i)=>score(i,v)))}
+ })
+ if(G.rival&&G.rival.every(Boolean))list.push({name:'好友的纪录',routes:G.rival,value:sum(G.rival.map((v,i)=>score(i,v)))})
+ return list.sort((a,b)=>b.value-a.value)
+}
+function rank(){
+ let bots=opponents(),full=G.wins.every(Boolean),win=full&&total()>=bots[0].value
+ let list=[{name:'你的队伍',value:total(),mine:true},...bots.map((x,i)=>({...x,i}))].sort((a,b)=>b.value-a.value)
+ let shown=list.map((x,i)=>{
+ let place=1+list.filter(z=>z.value>x.value).length
+ return '<div class="line between '+(x.mine?'myteam':'')+'"><span>'+place+'　'+x.name+'</span><span><b>'+num(x.value)+'</b> '+(x.mine?'':btn(high()>=score(day(),x.routes[day()])?'看路线':'比分差','replay('+x.i+')','mini',!G.wins[day()]))+'</span></div>'}).join('')
+ pop(win?'♛ 黄金舰队':'海上王冠 · 队伍排名','<p>三张图各取最高分相加。第一名的两位船长都能获得「黄金舰队」称号，并列第一也算。</p>'+shown+
+ '<p>'+(G.wins[day()]?'现在比较的是'+H.names[day()]+'。追平对方在这张图的成绩后，就能看对方的路线。':'先记下当前海图的成绩，就能对比对手的路线。')+'</p><h3>你的最高纪录</h3>'+
+ all.map(i=>btn('<div class="between"><span>'+H.names[i]+'</span><b>'+(high(i)?high(i)+' 金币':'还没交成绩')+' ›</b></div>','openMap('+i+')','pick')).join('')+
+ (G.wins[day()]?btn('恢复这张图的最高分路线','restore()','btn'):'')+
+ (full?btn('邀请好友挑战这三张图','share(true)','btn primary'):'')+ '<small>这是试玩榜。模拟对手和你使用相同的地图、骑士实力和步数。</small>')
+}
+function replay(i){
+ let x=opponents()[i],t=day();if(!x||!G.wins[t])return
+ let r=x.routes[t],a=H.result(board(t,G.wins[t]),G.wins[t].p),b=H.result(board(t,r),r.p)
+ if(a.total<b.total){
+  let gap=b.treasure-a.treasure
+  pop('还差 '+(b.total-a.total)+' 金币','<p>'+H.names[t]+' · 你的队伍与'+x.name+'</p>'+line('沿途金币', (a.total-a.treasure)+' 对 '+(b.total-b.treasure))+line('宝箱金币',a.treasure+' 对 '+b.treasure)+
+  log(gap>b.total-a.total-gap?'对方从宝箱拿到了更多金币。试试把两艘船的路线引到同一个箱子。':'对方沿途获得的金币更多。试试少走重复的格子，或者换位更擅长这条航线的骑士。')+
+  btn('再试一次','back()','btn primary')+btn('返回排行榜','rank()','btn'));return
+ }
+ msg='';animate(r,x.name)
+}
+function roster(k=G.side){
+ if(watch)back()
+ let m=team(),b=board(),l=G.lv[k]
+ pop('为'+S[k]+'指派骑士',row([0,1].map(j=>opt(S[j],'roster('+j+')',k===j)).join(''))+
+ '<p>每艘船带一位骑士，两人的专长对<b>整支船队</b>生效。换人后，海图和当前路线的金币会一起更新。</p>'+
+ all.map(a=>{
+ let u=copy(m);u.a[k]=a;let x=board(day(),u),change=score(day(),u)-score()
+ let head=H.jobs[a]+' · '+H.attributes[a]+'资质 '+x.power[k]
+ return btn('<div class="between"><div class="icon">'+Art.badge(a)+'</div><div style="flex:1">'+head+'<small>每处'+H.kinds[a]+'多 '+H.gift(x.power[k])+' 金币</small></div><span>'+(m.a[k]===a?'已上船':delta(change)+' 金')+'</span></div>','setCaptain('+k+','+a+')','pick '+(m.a[k]===a?'on':''))
+ }).join('')+log('当前路线能拿 '+score()+' 金币。每位骑士旁的数字表示换人后，这张图的金币会增减多少。')+
+ '<details><summary>两位骑士如何一起加分？</summary><p>每处海盗船加 '+b.perk[0]+'，每处商港加 '+b.perk[1]+'，每座城堡加 '+b.perk[2]+'。相同专长可以叠加，宝箱金额固定。</p><p>'+S[k]+'用的是'+D[l]+'组的试玩骑士。想对比其他养成水平，在「重开」里换一组试试。</p></details>'+btn('回到海图','closePop()','btn primary'))
+}
+function setCaptain(k,a){team().a[k]=a;let v=score();msg='骑士已上船。这张海图现在能拿 '+v+' 金币。';draw();roster(k)}
+function rewards(){
+ let v=total()
+ pop('船队奖励','<p>三张图的最高纪录合计 <b>'+num(v)+'</b>。每张海图只取最高成绩。达到 1800 金币，两位船长都能拿到王室珍宝。</p>'+
+ [1000,1500,1800].map((n,i)=>line(n+' 金币 · '+['船员补给','骑士勋章','王室珍宝'][i],v>=n?'已达成':'还差 '+(n-v))).join('')+
+ '<h3>庆功礼 · 试玩</h3><p>预览两位船长的纪念船帆。达到 1800 金币后，金船挂赤霞帆，蓝船挂霜月帆。不会增加金币、步数或排名。</p>'+
+ '<div class="row"><div class="pennant">'+Art.ship(0,1)+'</div><div class="pennant">'+Art.ship(1,1)+'</div></div>'+btn(G.offer?'换回原来的船帆':'为全队选择纪念船帆','changeSail()','btn')+btn('回到海图','closePop()','btn primary')+'<small>本页仅展示奖励设计，未接入账号、发奖或收费。</small>')
+}
+function changeSail(){G.offer=!G.offer;draw();rewards()}
+function menu(){
+ model={lv:G.lv.slice(),fc:G.fc.slice()}
+ showMenu()
+}
+function showMenu(){
+ pop('开始新一轮','<p>同一轮中三张海图始终不变。只想改路线，用海图上的「重画」就好。</p>'+
+ '<details id="profiles"><summary>选择两人的骑士实力（试玩）</summary>'+[0,1].map(j=>'<h3>'+S[j]+'</h3>'+row(all.map(k=>opt(D[k],'setProfile('+j+',0,'+k+')',model.lv[j]===k)).join(''))+'<p>最擅长的属性</p>'+row(all.map(k=>opt(H.attributes[k],'setProfile('+j+',1,'+k+')',model.fc[j]===k)).join(''))).join('')+'<p>新一轮里，模拟对手的实力也会同步调整。</p></details>'+
+ btn('回到初始海图','restart(0)','btn')+btn('用同一批海图重玩','restart(1)','btn')+btn('换三张全新的海图','restart(2)','btn primary')+'<p>开始新一轮会覆盖本轮的本机记录。可以先用「邀请队友」保存进度链接。</p>')
+}
+function setProfile(j,t,k){model[t?'fc':'lv'][j]=k;showMenu();$('profiles').open=true}
+function restart(n){if(confirm('确定重新开始并覆盖本轮进度吗？'))resetMap(n===0?2705:n===1?G.seed:Math.floor(Math.random()*2147483646)+1,model.lv,model.fc)}
+function share(race=false){
+ if(watch)back()
+ if(race&&!G.wins.every(Boolean))race=false
+ let b=board(),pin=G.pin[day()],next=1-G.side
+ let choice=b.vaults.map(i=>opt(b.price[i]+' 金币','pinAt('+i+')',i===pin)).join('')
+ pop(race?'向好友下战书':'邀请朋友一起夺宝',
+ (race?'<p>朋友会从第一张图开始，使用与你相同的地图和骑士实力，挑战你们的 '+total()+' 金币纪录。</p>':
+ '<p>你的'+S[G.side]+'路线会保留。朋友接手<b>'+S[next]+'</b>后，可以从码头开始画。已记录的成绩不会清空。</p><h3>想一起开哪只宝箱？</h3><p>可选一只标上「约」，再点一次取消。</p>'+row(choice)+
+ '<p>'+(pin<0?'没有指定宝箱，队友可以自由规划。':'约好在'+cell(pin)+'开 '+b.price[pin]+' 金币的宝箱。')+'</p>')+
+ btn(race?'复制挑战链接':'邀请朋友画'+S[next]+'路线','send('+race+')','btn primary')+(!race?btn('保留两条路线，复制进度链接','send(false,true)','btn'):'')+'<div id="copied"></div>'+
+ (race?'':btn('邀请好友比成绩','share(true)','btn',!G.wins.every(Boolean))+
+ '<p>先记下三张图的成绩，就能邀请朋友来比高分。</p>')+
+ '<small>链接是一份进度副本。每人走完后，把最新的接力链接传回去。同一轮的最高纪录会自动取两人中更高的成绩，正在画的航线按链接里的版本继续。</small>')
+}
+function pinAt(i){G.pin[day()]=G.pin[day()]===i?-1:i;draw();share()}
+async function send(race,keep=false){
+ let routes=copy(G.maps);if(!race&&!keep)routes[day()].p[1-G.side]=[H.ports[1-G.side]]
+ let packet=race?[G.seed,G.lv,G.fc,G.wins]:[G.seed,G.lv,G.fc,G.wins,routes,G.day,keep?G.side:1-G.side,G.pin,G.offer?1:0,G.rival]
+ let url=root+'#'+(race?'race.':'crew.')+code(packet)
+ $('copied').innerHTML='<textarea readonly id="link" aria-label="分享链接"></textarea><p id="copyhint">长按上方的链接复制。</p>'
+ $('link').value=url;$('link').focus();$('link').select()
+ let ok=false
+ try{await navigator.clipboard.writeText(url);ok=true}catch{try{ok=document.execCommand('copy')}catch{}}
+ if(ok&&$('copyhint'))$('copyhint').textContent='已复制。发给朋友，打开就能玩。'
+}
+function val(i,n){if(!Number.isInteger(i)||i<0||i>=n)throw Error();return i}
+function list(a,n){if(!Array.isArray(a)||a.length!==n)throw Error();return a}
+function validated(g){
+ val(g.seed,2147483648);val(g.day,3);val(g.side,2)
+ for(let k of ['lv','fc'])list(g[k],2).forEach(n=>val(n,3))
+ function checkRoute(m,i){
+  list(m.a,2).forEach(x=>val(x,3))
+  let b=H.map(g.seed,i)
+  list(m.p,2).forEach((p,j)=>{if(!Array.isArray(p)||p.length>b.max+1)throw Error();p.forEach(t=>val(t,36))})
+  if(!H.check(b,m.p))throw Error()
+  return {a:m.a,p:m.p}
+ }
+ g.maps=list(g.maps,3).map(checkRoute)
+ g.wins=list(g.wins,3).map((m,i)=>m===null?null:checkRoute(m,i))
+ if(g.rival)g.rival=list(g.rival,3).map(checkRoute)
+ for(let pack of [g.wins,g.rival])if(pack)pack.forEach((m,i)=>{if(m&&[0,1].some(k=>!maxed(H.map(g.seed,i),m.p,k)))throw Error()})
+ list(g.pin,3).forEach((n,i)=>{if(n!==-1&&!H.map(g.seed,i).vaults.includes(n))throw Error()})
+ return g
+}
+let incoming=null
+function accept(){
+ if(!incoming)return
+ clearTimeout(timer);G=incoming;incoming=null;watch=null;closePop();msg='';draw();window.scrollTo(0,0)
+}
+function start(){clearTimeout(timer);watch=null;msg='';closePop();
+ let prior
+ try{prior=validated(JSON.parse(localStorage.getItem(key)))}catch{}
+ G=prior||original()
+ draw()
+ let hash=location.hash.slice(1)
+ if(!hash)return
+ try{
+  if(hash.length>6000||!/^((crew)|(race))\./.test(hash))throw Error()
+  let race=hash.startsWith('race'),a=list(decode(hash.slice(5)),race?4:10)
+  let [seed,lv,fc,wins,maps,t,side,pin,style,rival]=a
+  val(seed,2147483648)
+  for(let h of [lv,fc])list(h,2).forEach(k=>val(k,3))
+  incoming=validated(race?{...original(seed,lv,fc),rival:wins}:{seed,lv,fc,wins,maps,day:t,side,pin,help:t,rival,offer:val(style,2)===1})
+  history.replaceState(null,'',location.pathname+location.search)
+  let same=prior&&!race&&prior.seed===seed&&fc.join()===prior.fc.join()&&lv.join()===prior.lv.join()
+  let deltaGold=0
+  if(same){
+   for(let i of all){
+    let old=high(i),nv=incoming.wins[i]?score(i,incoming.wins[i]):0
+    if(old>nv)incoming.wins[i]=copy(G.wins[i])
+    deltaGold+=Math.max(0,nv-old)
+   }
+   incoming.offer=prior.offer||incoming.offer;incoming.rival=incoming.rival||prior.rival
+  }
+  if(prior){
+   pop(race?'朋友邀你比高分':'朋友邀你接手'+S[side],(same?'<p>各图会保留更高的纪录，打开后总成绩增加 '+deltaGold+' 金币。未完成的路线以队友发来的版本为准。</p>':'<p>这是另一轮挑战，打开后会替换当前进度。请先保存需要保留的路线。</p>')+btn('打开朋友的海图','accept()','btn primary')+btn('保留本机进度','closePop()','btn'))
+  }else accept()
+ }catch{incoming=null;pop('链接不完整','<p>已保留当前进度。请让朋友重新复制完整链接。</p>')}
+}
+init();start()
+window.addEventListener('hashchange',start)
+
+</script></body></html>
