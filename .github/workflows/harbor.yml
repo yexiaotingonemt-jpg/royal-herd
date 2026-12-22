@@ -16,3 +16,8 @@ jobs:
         with:
           persist-credentials: false
       - run: node harbor/check.mjs
+      - name: Run the live mobile browser check on request
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          npm install --ignore-scripts --no-audit --no-save playwright-core@1.56.1
+          node harbor/browser.mjs

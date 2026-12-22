@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#081d2d"><title>双帆夺宝 · 同航港</title>
+<style>
+:root{--ink:#0b2233;--a:#ffcf65;--b:#79d9ff;--fg:#fff4d9;--muted:#b6ced6;--line:#ffffff24;--mint:#83efcf;--font:system-ui,"Microsoft YaHei",sans-serif;--title:"Songti SC",STSong,SimSun,serif}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{background:radial-gradient(ellipse at 50% 25%,#19475a,#061621 76%);color:var(--fg);font:15px/1.5 var(--font);margin:0;min-height:100dvh}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;font-weight:600;border:1px solid #ffffff2b;background:#204156;border-radius:10px;padding:9px;touch-action:manipulation}button:hover:enabled{filter:brightness(1.15)}button:disabled{cursor:default;opacity:.48}button:active:enabled{filter:brightness(.94)}button:focus-visible,summary:focus-visible{outline:3px solid #fff9aa;outline-offset:-3px}svg{width:100%;display:block}b{color:#ffdf95}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--title)}h1{letter-spacing:4px;font-size:clamp(24px,7vw,35px);color:#fff0bb;text-shadow:0 3px 0 #543d27,0 0 18px #052132}h2{font-size:21px}h3{font-size:18px;color:#ffde96}small,.small{font-size:13px;color:var(--muted);font-weight:400}main{background:linear-gradient(#102d43,#0b2234);max-width:530px;margin:auto;box-shadow:0 24px 62px #0006;padding-bottom:env(safe-area-inset-bottom)}.hero{height:clamp(88px,24vw,126px);position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;padding:0 4.4%}.hero .bg{position:absolute;inset:0;z-index:-1;overflow:hidden}.bg svg{height:100%}.hero p{font-size:12px;color:#ffdc91;letter-spacing:.1em}.hero button{font-size:13px;background:#0d253ae8;padding:7px 11px;border-color:#e5c697b0;border-radius:20px;align-self:flex-start;margin-top:12px}.hero strong{font-family:var(--font);font-size:13px;letter-spacing:.1em}
+.row,.between{display:flex;gap:7px;align-items:center}.row>*{flex:1;min-width:0}.between{justify-content:space-between}.tabs{padding:5px 10px;background:#071a2bd9}.tabs button{color:#a8c8d5;font-size:13px;white-space:nowrap;background:transparent;border-color:transparent;padding:5px 0}.tabs button.on{background:#22475a;color:#ffe6a5;border-color:#ebba6b93}.tabs span{color:#98eed5}.hud{padding:7px 13px;font-size:13px}.hud .amt{font:700 23px/1.1 Georgia,serif;color:var(--a);font-variant-numeric:tabular-nums}.coin{display:inline-block;width:.84em;height:.84em;vertical-align:baseline;margin-right:.18em;border-radius:50%;background:linear-gradient(135deg,#fff8aa,#ffc345 50%,#cc660e);border:1px solid #f9d06e;box-shadow:inset 0 0 0 1.7px #d28d22,0 1px 1px #350f00}.hud button{font-size:13px;padding:0;border:0;background:transparent}.hud em{font-style:normal;color:var(--mint)}.pad{padding:0 10px}#map{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);aspect-ratio:1;overflow:hidden;background:#114e65;border-radius:16px;box-shadow:0 0 0 1px #cfa966d9,0 0 0 4px #6e5c4880,0 6px 16px #0003;user-select:none;container-type:inline-size}.waves,.trails,.fleets{position:absolute;inset:0;pointer-events:none}.waves{z-index:-1}.trails{z-index:1}.fleets{z-index:4}.boat{position:absolute;width:16.6667%;aspect-ratio:1;display:grid;place-content:center;filter:drop-shadow(0 3px 2px #001b35);transition:left .24s ease-out,top .24s ease-out;pointer-events:none}.boat svg{width:15.4cqw;filter:drop-shadow(0 1px 2px #244657)}.boat span{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:2.8cqw;white-space:nowrap;background:#082437;padding:0 4px;border-radius:8px;color:var(--a);border:1px solid currentColor;line-height:1.16}.boat.b span{color:var(--b)}.boat.faded{transform:scale(.67) translate(23%,-21%);opacity:.96}.boat.smallship{transform:scale(.69) translate(-25%,12%)}.boat.focus svg{animation:rock 3s ease-in-out infinite}.boat.b svg{scale:-1 1}.square{padding:0;background:none;border:0;border-radius:10px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:0;min-width:0;isolation:auto}.square .pic{width:11.1cqw;position:relative;z-index:2;filter:drop-shadow(0 1.3px 1px #092133)}.square .price{margin-top:-1.25cqw;position:relative;z-index:2;font:700 3.55cqw/1.08 Georgia,serif;color:#fff0c3;min-width:7.7cqw;padding:0 .62cqw .24cqw;border-radius:8px;background:#082d42e6;box-shadow:0 1px 0 #60aaa788}.square .price .coin{font-size:74%}.square.taken .pic{opacity:.16;filter:grayscale(.7)}.square.taken .price{opacity:0}.square.chest:not(.taken){background:radial-gradient(#ffbc477d,transparent 71%)}.square.chest:not(.taken) .pic{filter:drop-shadow(0 0 4px #ffa636bd)}.chest .price{color:#ffde65;background:#412d21}.square.next:before{content:"";position:absolute;inset:3px;border-radius:9px;background:#efa92429;box-shadow:inset 0 0 14px #ffe46c66;outline:2px solid var(--a);z-index:1}.blue .square.next:before{outline-color:var(--b);background:#93d9ff22;box-shadow:inset 0 0 12px #99ebff80}.square.next .price{background:var(--a);color:#412d1b}.blue .square.next .price{background:var(--b);color:#0b2438}.square.next.taken .price{opacity:1;z-index:3}.port{font-size:8cqw;color:#92c6c783}.mark{position:absolute;z-index:3;right:1px;top:2px;border-radius:7px;font:600 2.6cqw/1.3 var(--font);padding:1px 3px;color:#072232;background:var(--a);box-shadow:0 1px 4px #001a2b}.mark.b{background:var(--b)}.mark.req{background:#fff0b1;right:auto;left:1px}.routecircle{fill:#123045}.earn{position:absolute;z-index:9;pointer-events:none;color:#ffec94;font-weight:800;text-shadow:0 1px 4px #202834;transform:translate(-50%,-50%);animation:float .95s forwards}
+.shipbar{margin:10px 0 6px}.shipbar button{padding:5px 4px;align-items:center;display:flex;gap:4px;justify-content:center;background:#0b2034;color:#c1d7df;font-size:14px}.shipbar .on{border-color:var(--a);background:#59422c;color:#ffdd89}.shipbar .on.b{border-color:var(--b);background:#174963;color:#b9eaff}.shipbar svg{width:29px}.shipbar small{color:inherit;font-size:12px}.guide{min-height:49px;font-size:14px;line-height:1.55;padding:4px 6px;color:#d1e8ed;display:flex;flex-direction:column;justify-content:center}.tools{padding:4px 0 9px;display:grid;grid-template-columns:1fr 1fr 1.65fr;gap:7px}.tools button{padding:10px 3px;white-space:nowrap;font-size:14px}.primary{background:linear-gradient(#ffe8a2,#edb54e);color:#392205;border:1px solid #ffdb8b;box-shadow:0 3px #966226}.primary b{color:inherit}nav{display:flex;align-items:center;border-top:1px solid var(--line);background:#081e30;padding:4px}nav button{flex:1;font-size:14px;padding:7px 2px;background:none;border:0;color:#c8dae2}nav button:first-child{color:var(--a)}
+dialog{max-width:min(94vw,490px);width:100%;max-height:91dvh;padding:0 15px 18px;background:linear-gradient(160deg,#183c50,#0b2134);border:1px solid #b69d68;color:var(--fg);border-radius:17px;box-shadow:0 15px 60px #0007}dialog::backdrop{background:#021320ba;backdrop-filter:blur(3px)}dialog header{position:sticky;top:0;background:#173749;z-index:5;padding:13px 0;margin-bottom:12px;border-bottom:1px solid var(--line)}dialog p{font-size:14px;margin:7px 0;color:#d5e7ed}dialog .row button{padding:8px 4px;font-size:14px}dialog h3{margin-top:14px}dialog button.on{border-color:#ffcf65;color:#ffe4a5;background:#5a462e}.line{padding:10px 0;border-top:1px solid var(--line)}.btn,.pick{display:block;width:100%;margin:9px 0}.pick{text-align:left}.pick small{display:block}.mini{padding:5px 9px;font-size:13px}.log{background:#061c2e8f;border:1px solid #53839952;padding:10px;border-radius:10px;margin:10px 0;font-size:14px}.mint{color:var(--mint)}.muted{color:var(--muted)}.icon{width:36px;flex:0 0 36px}details{border-bottom:1px solid var(--line);padding:9px 0}summary{font-size:15px;color:#ffe1a4;cursor:pointer}textarea{background:#0b2233;width:100%;border:1px solid var(--line);font-size:13px;border-radius:8px;overflow-wrap:anywhere}.thewin{text-align:center;font-size:20px;color:#ffe5ab;margin:10px 0}.pennant{display:block;width:115px;margin:auto}.pennant svg{filter:drop-shadow(0 5px 5px #0006)}.myteam{background:#16485a;border-radius:7px;padding-inline:6px}.rock{display:inline-block}
+@keyframes rock{50%{transform:translateY(-1px) rotate(-3deg)}}@keyframes float{0%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -35px}}@media(min-width:750px){main{margin:10px auto;max-width:min(530px,max(408px,calc(100dvh - 360px)));border-radius:19px;overflow:hidden;border:1px solid #355466}.hero{height:100px}}@media(max-width:355px){.guide{font-size:13px}.shipbar button{font-size:13px}.shipbar small{font-size:11px}.shipbar svg{width:24px}.pad{padding:0 8px}.tools button,nav button{font-size:13px}.hud{font-size:12px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero p{letter-spacing:.025em;font-weight:600;text-shadow:0 1px 3px #051a27}.hud .row>*{flex:none}.hud .amt{white-space:nowrap}.hud{min-height:45px}.square.drag{touch-action:none}.boat.hiding{transform:translate(-23%,-20%) scale(.59)}.boat.hiding span{display:none}.mark.req{z-index:5}.btn:disabled{font-size:14px}.msg{color:#88e2cc}.amt b{font-size:15px}.guide{min-height:54px}.square.chest.onboat .price{z-index:5}.square.chest.onboat .pic{transform:scale(.67) translate(30%,10%)}.square.next.taken .price{z-index:5}.vivid{color:#98e9d1}.spark{animation:twinkle .55s ease-out forwards;position:absolute;z-index:8;pointer-events:none;left:0;top:0;border-radius:50%;background:#fff3a8;box-shadow:0 0 6px #ffc657;width:6px;height:6px}@keyframes twinkle{to{translate:var(--dx) var(--dy);opacity:0;scale:.4}}@media(max-width:355px){.hero p{font-size:11px}.guide{min-height:50px}.hud button{font-size:12px}.hud{min-height:39px}.hud .amt{font-size:20px}}
+.pennant svg{max-height:112px}.hud button{font-size:13px}#dlg .between span{min-width:0}@media(max-width:360px){#dlg .between{font-size:13px}#dlg .between span{font-size:12px}}.guide{overflow-wrap:break-word}
+.hero p{font-size:13px;letter-spacing:.02em}.hero button{background:#102432cf}.hero .live{color:#98efda;border-color:#64d5c8}
+#map .boat.b{pointer-events:none}#map .square.taken:not(.next) .price{opacity:0}#map .mark{font-size:2.85cqw}
+#map .square.next .mark{z-index:6}
+.shipbar{margin-top:11px}.shipbar button{padding:7px 2px;font-size:14px}.shipbar button:first-child{flex:.92}.shipbar .b{flex:1.28}
+#hint{min-height:56px;line-height:1.52;font-size:15px}#actions{grid-template-columns:1fr 1fr 1.9fr}
+#hud button{font-size:14px}#hud{padding:7px 14px}
+nav button{font-size:14px;padding:10px 0}nav button:first-child{flex:1.25}
+.turq{background:linear-gradient(#196571,#135064);border-color:#52afba;color:#c6ffff}
+.pick .miniMap,.miniMap{width:76px;height:76px;flex:none;overflow:hidden;background:#0f3545;border-radius:10px;border:1px solid #477180}
+.offer{display:flex;gap:10px;align-items:center;padding:9px;background:#09283d;border-radius:13px}.offer .copy{flex:auto;min-width:0}.offer em{font-size:14px;color:#8bf3d3;font-style:normal}.offer .coin{font-size:10px}.offer div{line-height:1.55}
+.offer strong,.prize{color:#ffe5a4}.sub{font-size:14px;font-weight:400;color:#cde1e8}
+.offer.chosen{border-color:#eec076}.offer small.mint{color:#eed290}.offer small{font-size:13px;line-height:1.6}
+h3 .coin{font-size:14px}.hot{color:#ffdf90}.note{padding:8px 0;font-size:14px;color:#b5d6df}.big{text-align:center;font:700 30px Georgia,serif;color:#ffd176}
+dialog p{font-size:15px}dialog .log{font-size:15px}dialog .btn{min-height:44px}dialog header{z-index:20}.between.line{gap:4px}
+.caphead{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.caphead>div{padding:11px 5px;text-align:center;background:#102837;border-radius:10px;border:1px solid #d6b67848}.caphead>div+div{border-color:#76cada5c}.caphead span{display:block}
+.caphead .amt{font-size:21px;color:#9bf0cd;font-weight:bold}.caphead small{font-size:14px}.caphead .who{color:#ffdda4;font-weight:bold}
+.seal{display:inline-block;min-width:48px;text-align:center;border-radius:13px;border:1px dashed #7597a4;color:#b4cbce;margin-left:5px;font-size:14px}.seal.got{color:#ffd770;border:1px solid;background:#5e401d}
+.row+.row{margin-top:6px}#dlg .compact button{font-size:13px}.way{padding:7px 9px;background:#0b3046;border:1px solid #448696;border-radius:9px;display:inline-block;color:#9feded}
+@media(max-width:370px){.offer .miniMap{width:60px;height:60px}.offer{gap:6px;padding:6px}.offer strong{font-size:14px}.offer small,.offer em{font-size:12px}#hint{font-size:14px}.shipbar button{font-size:13px}.shipbar svg{width:24px}.hero p{font-size:11px}dialog{padding:0 10px 15px}nav button{font-size:13px}.caphead small{font-size:12px}#hud button{font-size:13px}}
+@media(min-width:750px){main{max-width:min(516px,max(395px,calc(100dvh - 380px)))}}
+</style></head><body><main><div class="hero"><div id="scene" class="bg"></div><div><p id="tag"></p><h1>双帆夺宝</h1></div><button id="net" onclick="network()"></button></div>
+<div id="tabs" class="tabs row"></div><div id="hud" class="hud between"></div><div class="pad">
+<div id="map" aria-label="六行六列海图"><div class="waves" id="sea"></div><div class="trails" id="track"></div><div class="fleets" id="fleets"></div></div>
+<div class="shipbar row" id="ships"></div><div class="guide" aria-live="polite" id="hint"></div><div class="tools" id="actions"></div></div>
+<nav><button onclick="sendNote()" id="invite">发航线</button><button onclick="inbox()" id="mail">战报</button><button onclick="rank()">排行</button><button onclick="album()">宝藏</button><button onclick="rules()">玩法</button><button onclick="reset()">重来</button></nav>
+</main><dialog id="dlg"></dialog><script>
+const Isles=(()=>{
+const S=6,ports=[12,23],cells=Array.from({length:36},(_,i)=>i),caps=[6,7,8],names=['珊瑚湾','白鲸海峡','落日群岛']
+const dist=(i,j)=>Math.abs(i%6-j%6)+Math.abs(Math.floor(i/6)-Math.floor(j/6))
+const near=cells.map(i=>cells.filter(j=>dist(i,j)===1))
+const random=key=>()=>((key=(Math.imul(key,1664525)+1013904223)>>>0)/4294967296)
+const mix=n=>{n=Math.imul(n^(n>>>16),0x7feb352d);n=Math.imul(n^(n>>>15),0x846ca68b);return (n^n>>>16)>>>0}
+function shuffle(a,r){for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const attributes=['武力','智力','统率'], kinds=['海盗船','商港','城堡'], jobs=['海军统帅','贸易大臣','守城公爵']
+const bases=[[625,256,81],[10000,4096,1296],[50625,28561,10000]]
+const gift=a=>Math.min(15,Math.round(a**.25))
+function map(seed,stage,boxes=[120,145,165]){
+ let r=random(mix(seed+stage*194633)),max=caps[stage],pool=cells.filter(i=>!ports.includes(i))
+ let choices=pool.filter(i=>ports.every(h=>dist(i,h)<=max-1)&&i%6>0&&i%6<5)
+ let vaults
+ for(let j=0;j<120;j++){
+  vaults=shuffle(choices.slice(),r).slice(0,3)
+  if(vaults.every((p,t)=>vaults.slice(0,t).every(q=>dist(p,q)>=2))&&Math.max(...vaults.map(i=>Math.floor(i/6)))-Math.min(...vaults.map(i=>Math.floor(i/6)))>=2)break
+ }
+ let loot=shuffle(Array.from({length:31},(_,i)=>[10,15,20,25,30,35,40,50,65,80][i%10]),r)
+ let types=shuffle(Array.from({length:31},(_,i)=>i%3),r)
+ let tiles=cells.map(i=>{
+ let v=vaults.indexOf(i)
+ if(v>=0)return {v,raw:boxes[v],k:3}
+ if(ports.includes(i))return {v:-1,raw:0,k:-1}
+ return {v:-1,raw:loot.pop(),k:types.pop()}
+ })
+ return {seed,stage,max,tiles,vaults}
+}
+function chart(m,team=[0,1],levels=[1,1],focus=[0,1]){
+ let power=team.map((a,j)=>bases[levels[j]][(a+3-focus[j])%3])
+ let perk=[0,0,0];team.forEach((k,j)=>perk[k]+=gift(power[j]))
+ let price=m.tiles.map(z=>z.raw+(perk[z.k]||0))
+ return {...m,price,team,power,levels,focus,perk}
+}
+const empty=()=>[[ports[0]],[ports[1]]]
+const dock=(b,p)=>b.contract&&p.length===b.max+1&&b.tiles[p.at(-1)].k===b.stage?b.contract:0
+function result(b,paths){
+ let flags=Array(36).fill(0)
+ for(let s of [0,1])for(let i of paths[s])flags[i]|=1<<s
+ let values=flags.map((x,i)=>x&&(b.tiles[i].v<0||x===3)?b.price[i]:0)
+ let total=values.reduce((v,x)=>v+x,0)
+ let treasure=b.vaults.reduce((v,i)=>v+values[i],0)
+ let delivery=paths.map(p=>dock(b,p))
+ return {flags,values,total:total+delivery[0]+delivery[1],treasure,delivery}
+}
+const add=(r,x)=>r.map((p,j)=>x[j]?p.concat(x[j]):p)
+function can(b,p,j,extra=0){return p.length<=b.max+extra?near[p[p.length-1]].filter(i=>!p.includes(i)&&!ports.includes(i)):[]}
+function check(b,r,ext=[0,0]){
+ return Array.isArray(r)&&r.length===2&&r.every((p,j)=>Array.isArray(p)&&p[0]===ports[j]&&p.length<=b.max+ext[j]+1&&new Set(p).size===p.length&&p.slice(1).every((i,t)=>!ports.includes(i)&&near[p[t]]?.includes(i)))
+}
+function lists(b,side,extra=0){
+ let res=[],p=[ports[side]],seen=new Set(p)
+ function rec(i,mask,v){
+  let go=false
+  if(p.length<=b.max+extra)for(let j of near[i])if(!seen.has(j)&&!ports.includes(j)){
+   go=true;p.push(j);seen.add(j)
+   let k=b.tiles[j].v
+   rec(j,k<0?mask:mask|(1<<k),v+(k<0?b.price[j]:0))
+   seen.delete(j);p.pop()
+  }
+  if(!go)res.push({mask,v:v+dock(b,p),p:p.slice()})
+ }
+ rec(ports[side],0,0);return res
+}
+function bestSide(b,side,other,extra=0,mode='best',target=-1){
+ let q=lists(b,side,extra),best=-1,p
+ let gain=b.price.map((v,i)=>b.tiles[i].v<0?(other.includes(i)?0:v):(other.includes(i)?v:0))
+ for(let row of q){
+  let a=row.p,score=a.reduce((v,i)=>v+gain[i],0)
+  score+=dock(b,a)
+  if(mode==='solo')score=row.v
+  if(mode==='aim')score+=(a.includes(target)?999:0)
+  if(score>best){best=score;p=a}
+ }
+ return p
+}
+function greedy(b,j,other=[],e=0){
+ let p=[ports[j]]
+ let gain=i=>b.tiles[i].v<0?(other.includes(i)?0:b.price[i]):other.includes(i)?b.price[i]:0
+ for(let l=0;l<b.max+e;l++){
+ let a=can(b,p,j,e)
+ if(!a.length)break
+ p.push(a.sort((x,y)=>gain(y)-gain(x))[0])
+ }
+ return p
+}
+function plan(b,rule,e=[0,0]){
+ let v=b.vaults[2],r=empty()
+ if(rule==='grab'||rule==='solo')return [0,1].map(j=>rule==='grab'?greedy(b,j,[],e[j]):bestSide(b,j,[],e[j],'solo'))
+ if(rule==='chase'){
+  for(let j of [0,1]){
+   let p=r[j]
+   while(!p.includes(v)){
+    let a=can(b,p,j,e[j]).filter(i=>dist(i,v)<dist(p.at(-1),v))
+    if(!a.length)break
+    p.push(a.sort((x,y)=>b.price[y]-b.price[x])[0])
+   }
+   while(true){
+    let a=can(b,p,j,e[j]);if(!a.length)break
+    p.push(a.sort((x,y)=>b.price[y]-b.price[x])[0])
+   }
+  }
+  return r
+ }
+ r[1]=rule==='basic'?greedy(b,1):bestSide(b,1,[],e[1],rule==='aim'||rule==='pair'?'aim':'best',v)
+ r[0]=rule==='basic'?greedy(b,0,r[1],e[0]):bestSide(b,0,r[1],e[0])
+ if(rule==='pair')r[1]=bestSide(b,1,r[0],e[1])
+ return r
+}
+return {cells,dock,ports,near,dist,names,caps,map,chart,empty,can,check,result,lists,bestSide,plan,greedy,gift,attributes,kinds,jobs,bases,random,mix}
+})()
+if(typeof module!=='undefined')module.exports=Isles
+;
+const Port=(()=>{
+const H=Isles,all=[0,1,2],tier=[9,11,13],spec=['武力','智力','统率'],loc=['海盗船','商港','城堡']
+const side=p=>H.ports.indexOf(p[0]),dock=c=>side(c.p),blank=j=>[H.ports[j]],cap=(p,k=0,l=1)=>({p,k,l})
+function chart(m,x,y,rule=3){
+ let bonus=[0,0,0]
+ for(let c of [x,y])if(c.k>=0){
+ let d=H.gift(H.bases[c.l][0])
+ bonus[c.k]=Math.max(bonus[c.k],7+Math.round(d*.4))
+ }
+ return {...m,bonus,price:m.tiles.map(t=>t.raw+(bonus[t.k]||0))}
+}
+function mask(b,p){return b.vaults.reduce((n,v,i)=>n|(p.includes(v)?1<<i:0),0)}
+const paths=(x,y)=>dock(x)?[y.p,x.p]:[x.p,y.p]
+function valid(m,c,full=true){
+ if(!c||!Number.isInteger(c.k)||!all.includes(c.k)||!all.includes(c.l)||!Array.isArray(c.p)||dock(c)<0)return false
+ let p=H.empty(),j=dock(c);p[j]=c.p
+ return H.check(m,p)&&(!full||!H.can(m,c.p,j).length)
+}
+function meet(m,x,y,rule=3){
+ let b=chart(m,x,y,rule),z=H.result(b,paths(x,y))
+ return {v:z.total,mask:mask(m,x.p)&mask(m,y.p),z,b}
+}
+const cache=new WeakMap()
+function lines(m,j){
+ if(!cache.has(m))cache.set(m,[0,1].map(q=>H.lists({...m,price:m.tiles.map(t=>t.raw)},q)))
+ return cache.get(m)[j]
+}
+function best(m,x,y,rule=3,want=0,avoid=0){
+ let b=chart(m,x,y,rule),bits=mask(m,y.p),score=-1,route=null
+ let gain=b.tiles.map((t,i)=>t.k<0?0:y.p.includes(i)===(t.v>=0)?b.price[i]:0)
+ let base=y.p.reduce((n,i)=>n+(b.tiles[i].v>=0?0:b.price[i]),0)
+ for(let r of lines(m,dock(y)^1)){
+  if((r.mask&want)!==want||r.mask&avoid)continue
+  let n=base;for(let i of r.p)n+=gain[i]
+  if(n>score){score=n;route=r.p}
+ }
+ return route&&{...x,p:route,v:score,mask:mask(m,route)&bits}
+}
+function pilot(m,j=1,v=2){
+ let c=cap(blank(j),-1),q=best(m,c,cap(blank(j^1),-1),2,1<<v,7^(1<<v))
+ if(!q)q=best(m,c,cap(blank(j^1),-1),2,1<<v)
+ return {p:q.p,k:-1,l:1,id:0}
+}
+function fit(m,x,y,rule=3){
+ let v=mask(m,y.p),a=null
+ for(let k of all)if(v&1<<k){let z=best(m,x,y,rule,1<<k);if(z&&(!a||z.v>a.v))a=z}
+ return a
+}
+const seed=254,sea=t=>H.map(seed,t)
+function npc(m,id=1){return pilot(m,1-id%2, (2-Math.floor((id-1)/2)%3+m.stage)%3)}
+const labels=['苍鹭','银鸥','海星','鲸歌','飞鱼','海燕','白鲨','夜航','金鲤','海狮','灰鲸','珊瑚']
+const nick=id=>id?labels[(id-1)%labels.length]+id:'引航船'
+const newBox=(bits,old)=>bits&~old
+const has=(bits,i)=>!!(bits&1<<i)
+const stats=()=>({hi:[0,0,0],bits:[0,0,0]})
+function apply(rec,s,n,bits){
+ let add=Math.max(0,n-rec.hi[s]),fresh=newBox(bits,rec.bits[s])
+ rec.hi[s]+=add;rec.bits[s]|=bits;return {add,fresh}
+}
+function trial(m,x,y){
+ if(!valid(m,x)||dock(x)===dock(y)||!valid(m,y.k<0?{...y,k:0}:y))throw Error('航线还没画完')
+ let {v,mask:bits}=meet(m,x,y)
+ if(y.k>=0&&!bits)throw Error('两艘船要经过同一个宝箱')
+ return {v,bits:y.k<0?0:bits}
+}
+return {stats,apply,trial,seed,sea,npc,nick,has,newBox,cap,mask,paths,side,dock,blank,valid,meet,chart,lines,best,pilot,fit,all,tier,spec,loc}
+})()
+if(typeof module!=='undefined')module.exports=Port
+;
+const Art=(()=>{
+const svg=(v,content,more='')=>'<svg viewBox="'+v+'" aria-hidden="true" '+more+' xmlns="http://www.w3.org/2000/svg">'+content+'</svg>'
+const path=(d,fill,stroke='none',width=1)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round"/>'
+const c=(x,y,r,f,op=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" opacity="'+op+'"/>'
+const g=(body,transform,opacity=1)=>'<g transform="'+transform+'" opacity="'+opacity+'">'+body+'</g>'
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const grad=(id,a,b)=>'<linearGradient id="'+id+'" x2="0" y2="100%"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>'
+function ship(k=0,style=0){
+ let cloth=style?(k===1?['#92f5fc','#ffffff','#197a9a']:['#e86a53','#f6be49','#872845']):k===2?['#242139','#6c3b50','#111928']:k===1?['#46aef5','#ccfaff','#2360bc']:['#ffba36','#ffefae','#cd6627']
+ let [mid,light,deep]=cloth
+ return path('M6 44Q29 47 55 39L48 50Q38 56 17 53Z','#61322d','#132833',2)+path('M8 44L52 40 48 45 13 49Z','#e19a47')+path('M19 48L47 45','#ffdb8d','#ffdb8d',1.5)+
+ path('M33 45V5 M15 43V18 M49 41V14','none','#53372b',2.6)+path('M33 6L48 10 33 13Z',mid,'#f8d69a',1)+
+ path('M15 18Q17 29 7 40L22 39Q27 31 15 18Z',light,'#23353c',1.5)+path('M48 15L59 37 44 37Q50 29 48 15Z',light,'#23353c',1.5)+
+ path('M18 14L45 12Q54 25 44 40L18 43Q27 28 18 14Z',mid,'#202e41',1.8)+
+ path('M20 15L44 13Q47 18 47 21L23 24Z',light)+path('M20 41L44 39Q47 34 47 29L22 32Z',deep)+
+ path('M33 19L36 24 42 26 36 29 33 35 30 30 25 28 30 25Z',k===2?'#ffd18a':'#fff7cd',deep,1)+
+ path('M6 52Q16 58 27 55T53 51 M17 59L39 57','none','#94f3f2',2)
+}
+function island(k,i){
+ let sand=path('M5 44Q3 36 14 35L22 30 46 31Q61 34 59 44Q50 55 24 53Q8 52 5 44Z','#0f5c70','#58c3bc',2)+path('M5 41Q5 35 15 34L20 30 48 29Q61 34 56 43Q41 52 17 47Z','#e6a966','#ffc97e',1.2)+path('M10 38Q22 25 42 29Q56 32 53 39L36 45 18 43Z','#5cb584')
+ if(!k)return g(ship(2),'translate(2,-1) scale(.94)')
+ let tower=path('M6 34L8 14H19L20 34Z','#f8ddac','#523e37',1.2)+path('M13 34V15H19L20 34Z','#bc8364')+path('M5 14L13 1 21 14Z','#a53d3f','#543642',1)+path('M5 14L13 1 11 14Z','#ed885b')+path('M12 23V19','none','#30394c',2)
+ if(k===2)return sand+g(tower,'translate(7,5) scale(.85)')+g(tower,'translate(33,4) scale(.89)')+g(tower,'translate(17,-1) scale(1.12)')+path('M17 42V29H22V33H26V29H31V33H35V29H40V33H46V42Z','#f7cb8b','#80503a')+path('M27 42V37Q31 31 35 37V42Z','#613d43')+c(13,37,5,'#337b64')+c(51,39,4,'#286853')
+ return sand+path('M21 45V23L48 21V41Z','#a66d43','#663b29',1.6)+path('M27 44V22H46V40Z','#ffe2a5')+path('M16 25L25 12H43L55 22Z','#236ea3','#183a50',1.2)+path('M24 24L31 12H36L32 23 M39 23L39 12H43L49 22','#bbecdf')+path('M35 11V4L46 7 35 10Z','#ffe162','#724938')+path('M32 43V30H39V42','#5a4b4a')+path('M15 40Q21 28 13 17','none','#684736',3)+path('M13 20Q5 21 2 28Q1 17 11 16Q4 15 1 18Q3 9 12 13Q10 8 8 7Q15 6 16 13Q22 6 28 13L19 17Q23 17 23 22L16 19','#2c875f','#22534d')+c(46,37,5,'#d5903c')+c(48,36,2,'#ffe495')
+}
+function chest(open){
+ let body=path('M9 24L52 18 56 44 11 53Z','#783720','#562624',2.5)+path('M9 28L51 23 54 41 11 49Z','#c65e28')+path('M40 30L52 25 54 43 43 48Z','#713127')+path('M10 33L53 26M11 50L55 43M16 31L18 48M38 29L41 46','none','#ffd157',3)+path('M24 32L34 30 34 37 26 39Z','#ffde69','#5d3819')+c(30,34,2,'#653122')
+ let lid=path('M7 30L6 20Q6 10 16 10L43 6Q53 6 54 16L55 24Z','#873922','#603620',2.8)+path('M7 23Q6 15 14 13L44 8Q49 8 51 13L43 13 43 20Z','#e67936')+path('M8 23L52 16 M15 28Q11 13 18 10 M38 26Q33 10 41 8M8 30L55 24','none','#ffd772',3)
+ return (open?g(lid,'translate(1,-6)')+repeat(13,j=>c(11+(j*13)%40,24+j%5,5,j%2?'#feb427':'#fff19a'))+body:body+lid)+path('M48 2L50 8 56 10 50 12 48 18 46 12 40 10 46 8Z','#fff6a4')+(open?path('M12 25L27 38 54 9','none','#fffcde',6):'')
+}
+function badge(k,open=0){
+ return svg('0 0 64 60',k===3?chest(open):island(k,0))
+}
+function scene(){
+ let r=Isles.random(12492),d=()=>r()
+ let sky='<defs>'+grad('dawn','#1a465f','#f39968')+grad('ocean','#53acb3','#0d364c')+'<radialGradient id="sun"><stop stop-color="#ffefae"/><stop offset="1" stop-color="#ffb069" stop-opacity="0"/></radialGradient></defs>'
+ sky+=path('M0 0H600V148H0Z','url(#dawn)')+c(438,78,130,'url(#sun)')+c(438,78,37,'#ffe9a6')
+ sky+=repeat(13,i=>{let x=d()*640,y=d()*78;return g(path('M0 5Q16 4 22 0T55 2L85 3 106 6Z','#ffe5cf'),'translate('+x+','+y+')',.17+d()*.25)})
+ sky+=repeat(4,i=>{let y=i*7+64;return path('M0 113 L'+Array.from({length:55},(_,k)=>[k*12,y+d()*18+Math.sin(k*.69+i)*10+20*Math.exp(-Math.pow((k-36)/5,2))].join(' ')).join(' ')+' L640 116 Z',['#aa7873','#936875','#645873','#395773'][i])})
+ sky+=path('M0 103H600V165H0Z','url(#ocean)')+repeat(140,()=>{let x=d()*630,y=103+d()*52;return path('M'+x+' '+y+'h'+(d()*19+3),'none',Math.abs(x-436)<d()*75?'#ffdf95':'#a4e4dd',.25+d()*1.05)})
+ let rock=path('M0 141L7 106 26 93 33 75 59 78 66 63 90 52 128 54 150 151Z','#163b47')+path('M3 126L16 105 40 96 34 115 27 121Z M40 92L47 75 62 71 52 83Z','#327878')+path('M38 74L57 65 69 52 94 43 149 32 139 54 81 60 61 72Z','#396560')
+ let light=path('M63 70L69 21 83 21 89 65Z','#ffdda4','#704b3e')+path('M75 68L76 24 83 21 89 65Z','#bd7757')+path('M67 33L85 32 86 43 66 44Z','#a53b38')+path('M65 20V9L76 2 86 8 87 20Z','#253f53')+path('M68 17V10H83V17Z','#fff7b9')+path('M62 21H90M74 61V55','none','#343546',3)+c(74,14,18,'url(#sun)')
+ sky+=g(rock+light,'translate(492,3)')+g(ship(0),'translate(342,52) scale(1.14)')+g(ship(1),'translate(418,76) scale(.67)')
+ sky+=repeat(7,i=>g(path('M0 0Q6 -2 9 4Q11 -1 18 -1','none','#293c4a',1.6),'translate('+(315+d()*185)+','+(15+d()*43)+') scale('+(d()*.56+.38)+')'))
+ sky+='<defs><linearGradient id="haze"><stop stop-color="#0b2336"/><stop offset=".42" stop-color="#0b2336" stop-opacity=".82"/><stop offset=".72" stop-color="#0b2336" stop-opacity="0"/></linearGradient></defs>'+path('M0 0H600V165H0Z','url(#haze)')
+ return svg('0 0 600 145',sky,'preserveAspectRatio="xMidYMid slice"')
+}
+function sea(){
+ let r=Isles.random(496)
+ let bg='<defs>'+grad('tide','#125e76','#064057')+'</defs>'+path('M0 0H600V600H0Z','url(#tide)')
+ bg+=repeat(260,i=>g(path('M0 0q6 3 12 0t12 0','none',i%3?'#4bc5c9':'#94eff0',1.3),'translate('+r()*600+','+r()*600+') scale('+(.18+r()*.85)+')',.17+r()*.18))
+ bg+=repeat(5,i=>'<path d="M0 '+(100*i+100)+'h600M'+(100*i+100)+' 0v600" stroke="#bdebdc" opacity=".2" stroke-dasharray="4 5" stroke-width="1.6"/>')
+ return svg('0 0 600 600',bg)
+}
+return {ship:(k,style=0)=>svg('0 0 64 62',ship(k,style)),badge,scene,sea}
+})()
+;
+const H=Isles,T=Port,$=s=>document.getElementById(s),copy=o=>JSON.parse(JSON.stringify(o)),D=['新锐','中坚','精英'],all=[0,1,2],key='sails-v7-',api=location.hostname==='127.0.0.1'||location.hostname==='localhost'||location.hostname.endsWith('.chatgpt.site')?'/api':'https://twin-sails-harbor.onemtkcdesigner.chatgpt.site/api'
+const sum=a=>a.reduce((p,x)=>p+x,0)
+const btn=(t,f,c='',disabled=false)=>'<button onclick="'+f+'" class="'+c+'" '+(disabled?'disabled':'')+'>'+t+'</button>'
+const opt=(t,f,on=false)=>btn(t,f,on?'on':'')
+const row=v=>'<div class="row">'+v+'</div>',line=(l,r)=>'<div class="between line"><span>'+l+'</span><b>'+r+'</b></div>',log=t=>'<div class="log">'+t+'</div>',num=n=>'<i class="coin"></i>'+n,delta=n=>(n>0?'+':'')+n
+const pt=i=>[i%6*100+50,Math.floor(i/6)*100+50],cell=i=>'第'+(1+Math.floor(i/6))+'行第'+(1+i%6)+'列'
+
+const endOf=p=>p.at(-1),save=(key,v)=>{try{localStorage.setItem(key,JSON.stringify(v))}catch{}},read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
+let G,msg='',drag=null,hold=0,busy=false,cards=[],active='',todo=null,unseen=0
+const day=()=>G.t,maps=all.map(T.sea),sea=()=>maps[day()],trip=()=>G.trips[day()],mate=()=>trip().y,side=()=>1-T.dock(mate()),path=()=>trip().routes[side()],mine=()=>T.cap(path(),G.k,G.l),calc=()=>T.meet(sea(),mine(),mate()),online=()=>!!G.room
+const profile=(id=G.id)=>G.ledger[id]||T.stats(),hi=(id=G.id,t=day())=>profile(id).hi[t],total=id=>sum(profile(id).hi),who=id=>id===G.id?'我':id===-99?'来访好友':T.nick(id)
+const finished=()=>!H.can(sea(),path(),side()).length,lit=(m,y)=>T.mask(m,y.p),mark=(m,b)=>all.filter(i=>T.has(b,i)).map(i=>m.tiles[m.vaults[i]].raw).join('、')||'无'
+const dock=j=>j?'东港':'西港',trait=c=>c.k<0?'不带骑士':D[c.l]+' · '+T.spec[c.k]+' · '+T.loc[c.k]+' +'+T.tier[c.l]
+const pilot=(t,j,v)=>({...T.pilot(maps[t],j,v),rid:-1-j*3-v,t})
+const saveGame=()=>{save(key+(G.room||'demo'),G);save(key+'last',G.room)}
+function pop(title,html){
+ $('dlg').innerHTML='<header class="between"><h2>'+title+'</h2>'+btn('关闭','closePop()','mini')+'</header>'+html
+ if(!$('dlg').open)$('dlg').showModal()
+ $('dlg').scrollTop=0
+}
+function closePop(){$('dlg').close()}
+
+function base(id,k,l,room){
+ let trips=maps.map((m,t)=>({routes:H.empty(),y:pilot(t,(id+1)%2,(2+t-Math.floor((id-1)/2)%3)%3)}))
+ return {trips,t:0,k,l,room,id,ledger:{[id]:T.stats()},boats:[],news:[],best:[],sent:[],seen:0,offer:false}
+}
+function demo(k=0,l=1){
+ let g=base(1,k,l,'')
+ for(let [id,role,lv,j,v] of [[2,1,0,0,2],[3,2,1,0,0],[4,1,1,0,1],[8,0,2,0,2],[5,2,0,1,2],[6,0,1,1,1],[7,1,2,1,0]]){
+  g.ledger[id]=T.stats()
+  for(let t of all){
+   let m=maps[t],bot=pilot(t,1-j,(v+t)%3),z=T.fit(m,T.cap(T.blank(j),role,lv),bot)
+   g.boats.push({...T.cap(z.p,role,lv),t,id,rid:100*t+id})
+   g.ledger[id].hi[t]=z.v
+  }
+ }
+ return g
+}
+function jump(t){closePop();G.t=t;msg='';draw();window.scrollTo(0,0)}
+function showHint(x){$('hint').innerHTML='<span>'+x+'</span>'}
+function step(i){
+ if(busy)return
+ let m=sea(),p=path(),y=mate()
+ if(!H.can(m,p,side()).includes(i)){
+  if(m.tiles[i].v>=0&&!y.p.includes(i))return harbor(m.tiles[i].v)
+  showHint(m.tiles[i].v>=0?(y.p.includes(i)?'蓝船来过这个宝箱。金船走到这里就能拿 '+m.tiles[i].raw+' 金币。':'蓝船没来过。换一条经过这里的蓝船航线，才能一起开箱。'):p.includes(i)?'金船走过的格子不能再走。可以撤回。':finished()?'本图已走完。可撤回、找搭档或结算。':'每步只能上下左右移动一格。请点金船旁发光的格子。');return
+ }
+ let before=calc().v;p.push(i)
+ let n=calc().v-before
+ if(m.tiles[i].v>=0&&n)burst(i)
+ msg=n?(m.tiles[i].v>=0?'合开宝箱，拿到 '+n+' 金币！':'拿到 '+n+' 金币。'):m.tiles[i].v>=0?'先留下一把钥匙。换个也来过这里的搭档，就能开箱。':'蓝船已经拿走这里的金币。'
+ draw()
+ if(n){
+ let x=$('fleets').appendChild(document.createElement('div'))
+ x.className='earn';x.textContent='+'+n;x.style.left=(i%6+.5)*100/6+'%';x.style.top=(Math.floor(i/6)+.35)*100/6+'%';setTimeout(()=>x.remove(),950)
+ }
+}
+function undo(){if(path().length>1)path().pop();msg='';draw()}
+function again(){trip().routes[side()]=T.blank(side());msg='';draw();closePop()}
+function burst(i){
+ for(let k=0;k<14;k++){
+ let w=document.createElement('i'),r=k%2?30:40
+ w.className='spark';w.style.left=(i%6+.5)*100/6+'%';w.style.top=(Math.floor(i/6)+.5)*100/6+'%'
+ w.style.setProperty('--dx',Math.sin(k*2*Math.PI/14)*r+'px');w.style.setProperty('--dy',Math.cos(k*2*Math.PI/14)*r+'px')
+ $('fleets').appendChild(w);setTimeout(()=>w.remove(),640)
+ }
+}
+function paintPath(path,j){
+ let col=j?'#8deaff':'#ffcd56',pts=path.map(i=>pt(i).join(',')).join(' ')
+ return '<polyline points="'+pts+'" fill="none" stroke="#072a3b" stroke-width="13" stroke-linejoin="round" opacity=".63"/><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="6.8" stroke-dasharray="'+(j?'9 9':'15 6')+'" stroke-linecap="round" stroke-linejoin="round"/>'+
+ path.slice(0,-1).map((i,k)=>'<circle cx="'+pt(i)[0]+'" cy="'+pt(i)[1]+'" r="12" class="routecircle" stroke="'+col+'" stroke-width="2"/><text x="'+pt(i)[0]+'" y="'+(pt(i)[1]+6)+'" fill="'+col+'" font-size="17" text-anchor="middle" font-weight="bold">'+(k||'⚓')+'</text>').join('')
+}
+
+function draw(){
+ saveGame()
+ let y=mate(),p=[path(),y.p],j=0,t=day(),r=calc(),b=r.b,v=r.z,allowed=H.can(b,path(),side()),left=b.max+1-path().length
+ $('invite').textContent=online()?'邀请':'发航线'
+ $('tag').textContent=online()?'真人港 · '+T.nick(G.id)+' · '+T.spec[G.k]:'体验港 · 你开金船，蓝船为模拟搭档'
+ $('net').textContent=online()?'邀请朋友':'进入真人港'
+ $('net').className=online()?'live':''
+ $('mail').textContent='战报'+(G.news.some(z=>z.rid>G.seen)?' •':'')
+ $('tabs').innerHTML=all.map(i=>btn(H.names[i]+(hi(G.id,i)?' <span>✓</span>':''),'jump('+i+')',i===t?'on':'')).join('')
+ $('hud').innerHTML='<div class="row"><span>本趟金币</span><span class="amt">'+num(r.v)+'</span></div>'+btn('本图最高 <em>'+hi()+'</em>　总分 <em>'+total()+'</em>','rank()')
+ for(let i of H.cells){
+ let el=$('p'+i),tile=b.tiles[i],vault=tile.v>=0,port=tile.k===-1,active=allowed.includes(i),used=(p[0].includes(i)?1:0)+(p[1].includes(i)?2:0),paid=v.values[i]>0,here=p.some(path=>path.at(-1)===i)
+ let amount=paid&&active?0:b.price[i],mark=''
+ if(vault&&used!==3&&used>0)mark='<span class="mark '+(used===1?'':'b')+'">'+(used===1?'我来过':'可合开')+'</span>'
+ el.className='square'+(active?' next':'')+(paid?' taken':'')+(vault?' chest':'')+(here&&vault&&!paid?' onboat':'')+(i===endOf(p[j])?' drag':'')
+ let label=port?'码头':vault?'双锁宝箱':H.kinds[tile.k]
+ el.setAttribute('aria-label',cell(i)+' '+label+' '+(paid?'已领取':amount+'金币')+(active?' 可走':''))
+ el.innerHTML=port?'':('<span class="pic">'+Art.badge(tile.k,paid)+'</span><span class="price">'+amount+'</span>'+mark)
+ }
+ $('track').innerHTML='<svg viewBox="0 0 600 600">'+paintPath(p[1-j],1-j)+paintPath(p[j],j)+'</svg>'
+ for(let k of [0,1]){
+  let i=p[k].at(-1),boat=$('ship'+k),both=p[k^1].at(-1)===i
+  boat.className='boat '+(k?'b ':'')+(k===j?'focus ':'')+(both?(k===j?'smallship':'faded'):b.tiles[i].v>=0&&!v.values[i]?'hiding':'')
+  boat.style.left=(i%6)*100/6+'%';boat.style.top=Math.floor(i/6)*100/6+'%'
+  boat.innerHTML=Art.ship(k,G.offer)+'<span>'+(k?'搭档':'我')+'</span>'
+ }
+
+ $('ships').innerHTML=btn(Art.ship(0)+'我 · '+(!allowed.length?'已到站':'余 '+left+' 步'),'hero()','on')+btn(Art.ship(1)+(y.id?who(y.id):'引航船')+' · 换搭档','harbor()','b on')
+ let q=msg,aim=b.vaults.filter(i=>y.p.includes(i)&&!path().includes(i)),has=!!r.mask
+ if(!allowed.length)q=(left?'已无路可走。':'')+(y.id?(has?'可以合开 '+mark(b,r.mask)+' 的宝箱。两人各记 '+r.v+' 金币，旧纪录更高就保留。':'没有一起经过的宝箱。撤回几步或换位搭档。'):'引航船能帮你记下个人成绩。点「找搭档」试试同一条路还能多拿多少。')
+ else if(path().length===1&&t===0&&y.rid===-3)q='你开右边的金船。先向上拿 <b>'+b.price[17]+'</b>，再向左走。两船都经过 <b>165</b> 的宝箱就能打开。'
+ else if(t===0&&y.rid===-3&&path().join(',')==='23,17,16,15,14')q='向下拿 30，再向左开 165 的箱子。'
+ else if(aim.length)q+=(q?'':'点金船旁发光的格子。')+'蓝船已到过 <b>'+aim.map(i=>b.price[i]).join('、')+'</b> 的宝箱。'
+ else if(!q)q='避开蓝船拿过的普通格子，收集更多金币。'
+ showHint(q)
+ $('actions').innerHTML=btn('撤回','undo()','',path().length===1)+btn('重画','again()','',path().length===1)+(!allowed.length?(y.id&&!has?btn('换个搭档','harbor()','primary'):btn(y.id?'双方结算':online()?(lit(sea(),mine())?'发布航线':'只记成绩'):'记下成绩','review()','primary')):btn('找搭档','harbor()','primary'))
+}
+function init(){
+ $('scene').innerHTML=Art.scene();$('sea').innerHTML=Art.sea()
+ $('fleets').innerHTML='<div id="ship0"></div><div id="ship1"></div>'
+ for(let i of H.cells){let p=document.createElement('button');p.id='p'+i;p.className='square';p.onclick=()=>{if(performance.now()>hold)step(i)};$('map').appendChild(p)}
+ $('map').addEventListener('pointerdown',e=>{
+ if(busy)return
+ let z=e.target.closest('.square')
+ if(z&&z.id==='p'+endOf(path()))drag=e.pointerId
+ })
+ $('map').addEventListener('pointermove',e=>{
+ if(drag!==e.pointerId||busy)return
+ let a=document.elementFromPoint(e.clientX,e.clientY)?.closest('.square')
+ if(a?.classList.contains('next')){step(+a.id.slice(1));hold=performance.now()+400}
+ })
+ for(let event of ['pointerup','pointercancel'])window.addEventListener(event,()=>drag=null)
+}
+;
+const maplet=(m,y,x)=>{
+ let pts=p=>p.map(i=>pt(i).join(',')).join(' ')
+ let line=(p,col,w)=>'<polyline fill="none" stroke="'+col+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+w+'" points="'+pts(p)+'"/>'
+ return '<svg class="miniMap" viewBox="0 0 600 600">'+H.cells.map(i=>'<circle cx="'+pt(i)[0]+'" cy="'+pt(i)[1]+'" r="8" fill="#518699"/>').join('')+line(y.p,'#7cdfff',38)+(x?line(x.p,'#ffc456',22):'')+m.vaults.map(i=>'<circle cx="'+pt(i)[0]+'" cy="'+pt(i)[1]+'" r="42" stroke="#ffdf88" stroke-width="9" fill="'+(y.p.includes(i)?x?.p.includes(i)?'#ffc34c':'#26bbd1':'#1c4659')+'"/>').join('')+'</svg>'
+}
+function suggest(y){
+ let j=T.dock(y)^1,x=T.cap(trip().routes[j],G.k,G.l),m=sea(),r=T.meet(m,x,y),ok=T.valid(m,x)&&(r.mask||!y.id)
+ let a=Math.max(0,r.v-hi()),b=Math.max(0,r.v-hi(y.id))
+ let fresh=T.newBox(r.mask,profile().bits[day()]),give=T.newBox(r.mask,profile(y.id).bits[day()])
+ let tag=ok&&y.id?'各得 '+r.v+'　我 +'+a+'　对方 +'+b:ok?'本趟 '+r.v+'　我 +'+a:x.p.length===1?'我从'+dock(j)+'出发':T.valid(m,x)?'需要改路，才能合开宝箱':'当前路线已拿 '+r.v
+ let both=!!(ok&&y.id&&(a||fresh)&&(b||give)),up=!!(both&&a&&b)
+ let badge=!ok||!y.id?'':up?'双方涨分':both?'双方有收获':a||fresh?'只帮我':b||give?'只帮对方':'均无新增'
+ return {y,x,r,ok,tag,badge,both,up,w:ok?10000000+(a||fresh?5000000:0)+r.v*1000+b*2+(give?1:0):j===side()?2000+r.v:r.v}
+}
+function item(s){
+ let {y,x,r,ok,tag,badge}=s,id=cards.push(y)-1,ch=mark(sea(),lit(sea(),y)),on=y.rid===mate().rid
+ return btn(maplet(sea(),y,x)+'<div class="copy"><strong>'+(y.id?who(y.id):dock(T.dock(y))+'引航船')+'</strong> · '+ch+' 箱'+(on?' · 当前':'')+'<small>'+trait(y)+'</small><em>'+tag+'</em>'+(badge?'<small class="mint">'+badge+'</small>':'')+'</div>','choose('+id+')','pick offer'+(on?' chosen':''))
+}
+function harbor(filter=-1,mode=0){
+ cards=[]
+ let arr=G.boats.filter(y=>y.t===day()&&y.id!==G.id&&lit(sea(),y))
+ let list=arr.filter(y=>filter<0||T.has(lit(sea(),y),filter)).map(suggest).sort((a,b)=>b.w-a.w)
+ if(!mode)list.sort((a,b)=>Number(b.up)-Number(a.up)||Number(b.both)-Number(a.both)||b.w-a.w)
+ let npc=[0,1].flatMap(j=>all.map(v=>pilot(day(),j,v))).map(suggest).sort((a,b)=>b.w-a.w)
+ let intro=online()?'选一条已经发布的蓝线。对方离线也能合作。':'体验港用模拟船长演示。点击蓝线，换人后仍能改自己的路线。'
+ pop(online()?'同航港 · '+G.room:'体验港 · 找搭档','<p>'+intro+'</p>'+row([-1,...all].map(i=>opt(i<0?'全部':sea().tiles[sea().vaults[i]].raw+' 箱','harbor('+i+','+mode+')',filter===i)).join(''))+
+ row(opt('优先帮到双方','harbor('+filter+',0)',mode===0)+opt('优先自己冲分','harbor('+filter+',1)',mode===1))+'<div class="note">按现有路线预估。刷新纪录或点亮新宝箱都算收获。</div>'+
+ (list.length?list.map(item).join(''):log(arr.length?'还没有人经过这只箱子。可以换引航船，自己先去。':'港里暂时还没有其他航线。跟引航船走完一趟，先发布你的路线。'))+
+ (online()?row(btn('刷新航线','sync(harbor)')+btn('邀请朋友','network()','turq')):btn('进入真人港','network()','btn turq'))+
+ '<details '+(!list.length?'open':'')+'><summary>自己玩 · 六条免费引航路线</summary><p>引航船不带骑士，可以单独记成绩。走完以后也能找搭档。</p>'+npc.map(item).join('')+'</details>')
+}
+function select(y){G.t=y.t;trip().y=copy(y);msg='';closePop();draw();window.scrollTo(0,0)}
+function choose(i){select(cards[i]);if(finished()&&(!mate().id||calc().mask))review()}
+function shareOf(id,before,r,after){
+ let additional=after.hi[day()]-before.hi[day()],fresh=T.newBox(after.bits[day()],before.bits[day()])
+ return '<div><span class="who">'+who(id)+'</span><span class="amt">'+(additional?'+'+additional:'保留纪录')+'</span><small>'+before.hi[day()]+' 到 '+after.hi[day()]+'</small>'+(fresh?'<span class="sub">点亮 '+mark(sea(),fresh)+' 宝箱</span>':'')+'</div>'
+}
+function compare(before,after,r){
+ return '<div class="caphead">'+[G.id,mate().id].filter(Boolean).map(id=>shareOf(id,before[id]||T.stats(),r,after[id])).join('')+'</div>'
+}
+function plus(logs,r){
+ let l=copy(logs)
+ for(let id of [G.id,mate().id].filter(Boolean))T.apply(l[id]??=T.stats(),day(),r.v,r.bits)
+ return l
+}
+function review(){
+ if(!finished())return
+ let y=mate(),r=T.trial(sea(),mine(),y),x=calc(),text=y.id?'两人各得 '+r.v+' 金币':'引航船 · '+r.v+' 金币'
+ let publish=!!lit(sea(),mine());let detail='沿途 '+(r.v-x.z.treasure)+' 金币，合开宝箱 '+x.z.treasure+' 金币。'
+ let bonuses=all.filter(i=>x.b.bonus[i]).map(i=>T.loc[i]+'每格 +'+x.b.bonus[i]).join('，')
+ pop('这趟能拿多少？','<div class="between">'+maplet(sea(),y,mine())+'<div><h3>'+text+'</h3><p>'+detail+'</p></div></div>'+log(bonuses+'。同一格只算一次。')+
+ (y.id?compare(G.ledger,plus(G.ledger,r),r)+'<p>双方各留最高分。未破纪录也能点亮新的宝箱。</p>'+(y.id===-99?'<p>使用离线航线卡，对方打开回执后入账。</p>':''):line('我在本图的纪录',hi()+' 到 '+Math.max(hi(),r.v)))+
+ (online()&&!publish?'<p>金船没经过宝箱，无法与人合开。这一趟只记个人成绩。</p>':online()?'<p>确认后，港内玩家可以用你这条路线和骑士合作。涨分以入账时的最高分为准。</p>':'<p>体验港的成绩保存在这台设备。真人港单独排名。</p>')+
+ btn(y.id===-99?'保存并生成回执':y.id?'确认，双方记分':online()&&publish?'记分并发布航线':'记下个人成绩','submitTrip()','btn primary')+row(btn('再找搭档','harbor()')+btn('继续改路','closePop()')))
+}
+async function submitTrip(){
+ if(busy||!finished())return
+ let before=copy(G.ledger),y=mate(),x=mine(),t=day(),r=T.trial(sea(),x,y),rid=0
+ if(online()){
+  let data=await call({op:'post',t,p:x.p,rid:y.rid})
+  if(!data)return
+  install(data);rid=data.receipt.rid;if(lit(sea(),x))G.sent[t]=rid
+ }else{
+  G.ledger=plus(before,r)
+  if(y.id&&([G.id,y.id].some(id=>JSON.stringify(before[id])!==JSON.stringify(G.ledger[id]))))G.news.unshift({rid:G.news.length+1,who:y.id,t,v:r.v,bits:r.bits,then:before[y.id].hi[t],after:hi(y.id)})
+ }
+ if(hi()===r.v)G.best[t]={x:copy(x),y:copy(y)}
+ draw()
+ let opts=G.boats.filter(y=>y.t===t&&y.id!==G.id).map(suggest).filter(s=>s.ok&&s.r.v>hi()).sort((a,b)=>b.w-a.w)
+ let suggestNext=opts.length?log('保留你的走法，换成 <b>'+who(opts[0].y.id)+'</b>，这趟能拿 <b>'+opts[0].r.v+'</b>。'):''
+ let head=y.id===-99?'本机已记录':y.id?(online()?'双方已入账':'双方已记分 · 模拟'):'已记下 '+r.v+' 金币'
+ let tip=y.id===-99?'航线卡不会自动同步。发送回执，好友打开后才能收到成绩。':y.id?(online()?'对方不必确认，重新进港就能在战报里看到。':'打开战报，可以看模拟搭档的收益。'):online()?(lit(sea(),x)?'你已留下航线。其他船长可以直接用它开箱。':'只保存了个人成绩。想让别人帮你开箱，金船必须经过宝箱。'):'这一趟只计入你的纪录。'
+ pop(head,(y.id?compare(before,G.ledger,r):line('本图最高',hi()))+'<p>'+tip+'</p>'+(y.id===-99?btn('把回执发给好友','replyNote()','btn primary'):'')+suggestNext+
+ btn(opts.length?'看看谁能帮我提分':online()?'把航线发给朋友':'再找一位搭档',opts.length||!online()?'harbor()':'shareTrip()','btn primary')+
+ row(btn(t===2?'看排行榜':'下一张图',t===2?'rank()':'jump('+(t+1)+')','turq')+btn(online()?'战报':'进入真人港',online()?'inbox()':'network()')))
+}
+function sample(){
+ if(online()||G.k!==0||G.l!==1)return
+ G.t=0;trip().routes[1]=[23,17,16,15,14,20,19];select(pilot(0,0,2));review()
+}
+function hero(){
+ let s=mine(),y=mate(),b=calc().b
+ pop('我的骑士',log(trait(s))+'<p>我带来的加成适用于两条航线。两人擅长不同的事就能同时加成，同一专长只取更高值。</p>'+line('搭档',trait(y))+all.map(i=>line(T.spec[i]+' · '+T.loc[i],'每格 +'+b.bonus[i])).join('')+
+ '<p>海图上的数字已经包含加成。每位船长只带自己的骑士，本轮专长固定。</p><p>试玩模拟资质。新锐、中坚、精英每格分别加 9、11、13 金币。真人港统一用中坚。</p>'+
+ btn(online()?'找一位专长互补的搭档':'重选体验骑士',online()?'harbor()':'config(G.k,G.l)','btn primary'))
+}
+function config(k,l){
+ pop('新一轮体验','<p>重开体验港时才会更换骑士。真人港的成绩独立保存。</p>'+row(all.map(i=>opt(T.spec[i],'config('+i+','+l+')',i===k)).join(''))+row(all.map(i=>opt(D[i],'config('+k+','+i+')',i===l)).join(''))+log(T.loc[k]+'每格 +'+T.tier[l])+btn('重开体验港，覆盖本机体验成绩','fresh('+k+','+l+')','btn primary'))
+}
+function fresh(k,l){G=demo(k,l);jump(0)}
+function reset(){
+ pop('重新出航','<p>重画只清空当前金船，已记下的最高成绩会保留。</p>'+btn('重画当前航线','again()','btn primary')+btn('从第一图重新走，保留纪录','restart()','btn')+(online()?btn('新建朋友港，重新冲榜','createRoom()','btn'):btn('重新选骑士和清空体验成绩','config(G.k,G.l)','btn')))
+}
+function restart(){G.trips=base(G.id,G.k,G.l,G.room).trips;jump(0)}
+;
+const rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),i=>i.toString(16).padStart(2,'0')).join('')
+let lastErr='',fetched=0
+function passwd(room){let k=key+'token-'+room,z=read(k,null)||rnd(20);save(k,z);return z}
+async function call(body,room=G.room,silent=false){
+ if(busy)return
+ busy=true
+ let dialog=$('dlg');dialog.inert=true;document.querySelector('main').inert=true
+ try{
+  let reply=await fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...body,room,pass:passwd(room)}),signal:AbortSignal.timeout(12000)})
+  let v=await reply.json()
+  if(!reply.ok||!v.ledger)throw Error(v.error||'')
+  lastErr='';fetched=Date.now();return v
+ }catch(err){
+  lastErr=/^[\u4e00-\u9fff，。]{1,40}$/.test(err.message)?err.message:'未连接到真人港。请检查网络，稍后再试。'
+  if(!silent)pop('未能同步','<p>'+lastErr+'</p><p>你的路线仍在本机，重试不会重复记分。</p>'+btn('重试','retryCall()','btn primary')+btn('回体验港','localGame()','btn')+btn('改用离线航线卡','sendNote()','btn turq'))
+  todo=()=>body.op==='post'?submitTrip():body.op==='join'?enter(room,body.k,body.find):sync(inbox)
+ }finally{busy=false;dialog.inert=false;document.querySelector('main').inert=false}
+}
+function retryCall(){closePop();todo?.()}
+function install(d){
+ Object.assign(G,{id:d.id,k:d.k,ledger:d.ledger,boats:d.boats,news:d.news})
+}
+async function sync(after=null,silent=false){
+ if(!online()||busy)return
+ let prev=total(),old=G.news[0]?.rid||0
+ let d=await call({op:'read'},G.room,silent);if(!d)return
+ install(d);draw()
+ if(after)after()
+ else if(G.news[0]?.rid>old)showHint(who(G.news[0].who)+' 用了你的航线。'+(total()>prev?'总分增加了 '+(total()-prev)+'！':'点「战报」查看。'))
+}
+function network(){
+ if(!online())return preflight('harbor',0)
+ pop('真人港 · '+G.room,log('我的船长名是 <b>'+T.nick(G.id)+'</b>。只有你的设备能发布自己的航线。')+
+ '<p>画完金船，在结算时发布。对方进同一个港就能用你的航线，无需等你回来确认。</p>'+
+ btn(G.sent[day()]?'分享本图航线':'邀请朋友进港','shareTrip()','btn primary')+
+ btn('新建朋友港','createRoom()','btn')+
+ (G.room==='harbor'?'':btn('返回公共港','preflight(&quot;harbor&quot;,0)','btn'))+
+ btn('回体验港','localGame()','btn')+'<p>只有同一港口的成绩能合并。请在同一个浏览器重开，清理本机数据会失去此试玩身份。朋友港按链接进入，勿传私人信息。</p>')
+}
+function createRoom(){preflight(rnd(5),0)}
+function preflight(room,rid,k=0){
+ let known=read(key+room,null)
+ if(known)return enter(room,known.k,rid)
+ active=room
+ pop(rid?'朋友留下了一条蓝线':room==='harbor'?'进入公共真人港':'进入朋友港','<p>每人只画自己的金船。对方离线也能合作，双方都能记分。'+(rid?'打开后直接用这条蓝线。':'')+'</p><h3>选择本轮骑士</h3>'+
+ all.map(i=>btn(T.spec[i]+' · '+T.loc[i]+'每格 +11','preflight(active,'+rid+','+i+')','pick'+(k===i?' on':''))).join('')+
+ '<p>港内共用三张图。进港会生成匿名船长编号，发布后港内可见航线、专长和成绩。没有真实发奖或交易。每个港的专长选好后固定。</p>'+
+ btn('选好了，进港','enter(active,'+k+','+rid+')','btn primary')+(room!=='harbor'?btn('返回体验港','localGame()','btn'):btn('新建朋友港','createRoom()','btn'))+btn('网络受限时用航线卡','sendNote()','btn'))
+}
+async function enter(room,k,find=0){
+ if(busy)return
+ let d=await call({op:'join',k,find},room)
+ if(!d)return
+ let cached=read(key+room,null)
+ G=cached?.id===d.id?cached:base(d.id,d.k,1,room)
+ install(d);history.replaceState(null,'',location.pathname+location.search+'#'+room)
+ if(d.special&&d.special.id!==G.id){select(d.special);showHint('已选 '+who(d.special.id)+' 的蓝船。去开 '+mark(sea(),lit(sea(),mate()))+' 的宝箱。');return}
+ jump(G.t)
+ if(G.news.some(z=>z.rid>G.seen))inbox()
+ else if(d.special)shareTrip()
+ else if(!cached&&G.boats.length)harbor()
+ else if(!cached)showHint('你是这里的第一位船长。先走完金船，发布航线就能离开。')
+}
+function localGame(){if(busy)return;G=read(key+'demo',null)||demo();history.replaceState(null,'',location.pathname+location.search);jump(G.t)}
+let shareText=''
+function shareTrip(){
+ let rid=G.sent[day()]||0
+ let link=location.origin+location.pathname+'#'+G.room+(rid?'.'+rid:'')
+ let boat=G.boats.find(y=>y.rid===rid),cargo=boat?mark(sea(),lit(sea(),boat)):''
+ shareText=link
+ pop('邀请朋友','<p>'+(boat?T.nick(G.id)+'的'+H.names[day()]+'航线经过 '+cargo+' 的宝箱。推荐找擅长'+T.spec[(boat.k+1)%3]+'或'+T.spec[(boat.k+2)%3]+'的搭档。':rid?'朋友点开就能用你发布的蓝线，不必再把成绩发给你。':'朋友打开链接进入同一港口。你还没有发布本图航线，走完再发也可以。')+'</p><textarea id="link" readonly rows="3"></textarea>'+btn('复制链接','copyLink()','btn primary')+'<p id="copied">你可以离线。下次用同一浏览器打开，点「战报」查看。</p>')
+ $('link').value=link
+}
+async function copyLink(){try{await navigator.clipboard.writeText(shareText);$('copied').textContent='已复制，发给朋友就好。'}catch{$('link').select();$('copied').textContent='长按选中的链接即可复制。'}}
+function inbox(){
+ G.seen=G.news[0]?.rid||0;draw()
+ let a=G.news.map(z=>log('<b>'+who(z.who)+'</b> · '+H.names[z.t]+'<br>一起开了 '+mark(maps[z.t],z.bits)+' 的宝箱，各记 '+z.v+' 金币。'+(!online()?'<br>对方的纪录从 '+z.then+' 到 '+z.after+'。':'<br>最新纪录　我 '+hi(G.id,z.t)+'，对方 '+hi(z.who,z.t))+btn('看搭档的航线','viewEvent('+z.rid+')','btn'))).join('')
+ pop(online()?'谁用过我的航线？':'搭档的收获 · 模拟',(online()?btn('刷新战报','sync(inbox)','btn turq'):'')+(a||log(online()?'还没有其他船长用你的航线合开宝箱。先走完金船，在结算时发布。':'用另一位船长的航线开箱后，这里会显示对方获得了什么。'))+btn('找搭档','harbor()','btn primary'))
+}
+async function viewEvent(rid){
+ let z=G.news.find(n=>n.rid===rid),y
+ if(!z)return
+ if(online()){let d=await call({op:'read',find:rid});if(!d)return;install(d);y=d.special}
+ else y=G.boats.find(a=>a.id===z.who&&a.t===z.t)
+ if(y)select(y)
+}
+function rank(){
+ let entries=Object.keys(G.ledger).map(Number).filter(id=>total(id)>0||id===G.id).sort((a,b)=>total(b)-total(a))
+ let place=id=>1+entries.filter(i=>total(i)>total(id)).length
+ pop(online()?'真人港 · 个人榜':'体验港 · 模拟榜','<p>三张图各取最高金币再相加。三图均有成绩且总分第一，获得试玩称号「黄金舰队」。同分并列。</p>'+
+ (place(G.id)===1&&profile().hi.every(Boolean)?'<h3 class="thewin">♛ 黄金舰队</h3>':'')+
+ log('我的三图　'+profile().hi.join(' + ')+' = <b>'+total()+'</b>')+
+ (online()?btn('同步成绩','sync(rank)','btn turq'):'')+
+ entries.map(id=>'<div class="between line '+(id===G.id?'myteam':'')+'"><span>第 '+place(id)+' 名　'+who(id)+(id===G.id?' · '+T.nick(id):'')+'</span><b>'+total(id)+'</b></div>').join('')+
+ '<p>名次会随新纪录变化。体验港与真人港分别计分。</p>'+btn('查看宝藏','album()','btn primary'))
+}
+function album(){
+ let bits=profile().bits,n=sum(bits.map(b=>all.filter(i=>T.has(b,i)).length))
+ pop('海上的收藏','<div class="pennant">'+Art.ship(0,G.offer)+'</div><p>跟船长合开的宝箱，各自在图鉴里点亮一次。引航船只帮你记分。图鉴不影响排名。</p>'+
+ all.map(t=>line(H.names[t],all.map(i=>'<span class="seal '+(T.has(bits[t],i)?'got':'')+'">'+(T.has(bits[t],i)?'✓ ':'')+maps[t].tiles[maps[t].vaults[i]].raw+'</span>').join(''))).join('')+
+ log('已点亮 '+n+' / 9。'+(n>=3?'已获得纪念帆，随时能换。':'点亮任意三个宝箱，获得纪念帆。'))+
+ btn(G.offer?'换回金帆':'换上纪念帆','G.offer=!G.offer;draw();album()','btn turq',n<3)+
+ '<h3>个人金币里程</h3>'+[1000,1500,1800].map((a,i)=>line(a+' 金币 · '+['铜箱','银箱','金箱'][i],total()>=a?'已达成':'还差 '+(a-total()))).join('')+
+ '<p>网页仅展示活动奖励，不会向正式账号发奖。</p>'+btn('预览庆功礼','giftShop()','btn')+btn('去找搭档','harbor()','btn primary'))
+}
+function giftShop(){
+ let n=sum(profile().bits.map(b=>all.filter(i=>T.has(b,i)).length))
+ pop('双人庆功礼 · 仅预览','<div class="row"><div class="pennant">'+Art.ship(0,true)+'</div><div class="pennant">'+Art.ship(1,true)+'</div></div><p>达到里程后，两个人都能领取自己的免费奖励。购买庆功礼只给购买者养成资源，两艘船都能展示庆功帆。</p>'+
+ [1,2,3].map((v,i)=>line('点亮 '+v+' 个宝箱 · '+['骑士手札','资质卷轴','双人庆功帆'][i],n>=v?'可追领':'未达成')).join('')+
+ log('设计试价 4.99 美元。本页没有购买功能。活动开始时固定骑士资质，购买不改变当期金币或排名。')+btn('回到宝藏','album()','btn primary'))
+}
+function rules(){
+ pop('怎样赢得「黄金舰队」？','<p><b>你开金船。普通格子的金币只能拿一次，宝箱要两艘船都来过。争取三张图加起来金币最多。</b></p>'+
+ '<h3>第一步</h3><p>点金船旁发光的格子，每次上下左右走一格。每图能走 6、7、8 步，不能回到本船走过的地方，也不能进码头。可以撤回或重画。</p>'+
+ '<h3>为什么找搭档？</h3><p>引航船能帮你单独冲分，但没有骑士。其他船长留下了自己的蓝线和骑士。找一位和你经过同一个宝箱、又少抢普通金币的搭档。骑士专长不同，加成还能一起生效。</p>'+
+ '<p>你只能改自己的金线。换到对岸出发会切换到那边的草稿，原路线仍保留。点击下方金船可看骑士。</p>'+
+ '<h3>朋友不在线怎么办？</h3><p>在真人港选他留下的航线，合开至少一个宝箱再结算。双方各记整趟金币，每张图保留最高。也能先和引航船出发，结算时留下自己的航线。别人使用后，你会收到战报。</p>'+
+ '<p>三张海图和全部收益在走之前就能看。合作不额外抽奖。体验港中的搭档是模拟船长，和真人港分开保存。</p>'+
+ (!online()&&G.k===0&&G.l===1?btn('演示首图合作，填入示范路线','sample()','btn turq'):'')+btn('分享离线航线卡','sendNote()','btn')+btn('知道了','closePop()','btn primary'))
+}
+function load(){
+ if(location.hash.startsWith('#note.'))return takeNote(location.hash.slice(6))
+ let hash=location.hash.slice(1),m=hash.match(/^([a-z0-9]{6,16})(?:\.([1-9][0-9]{0,9}))?$/)
+ let room=m?m[1]:hash?'':read(key+'last','')
+ G=(room&&read(key+room,null))||read(key+'demo',null)||demo()
+ draw()
+ if(m&&(+m[2]||G.room!==room))preflight(room,+m[2]||0)
+ else if(online())sync(()=>{if(G.news.some(z=>z.rid>G.seen))inbox()},false)
+ else if(hash&&!m)showHint('邀请链接不完整。你仍然可以从体验港出发。')
+}
+function giftLink(data,title,tip){
+ let payload=btoa(JSON.stringify(data)).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
+ shareText=location.origin+location.pathname+'#note.'+payload
+ pop(title,'<p>'+tip+'</p><textarea readonly rows="4" id="link"></textarea>'+btn('复制链接','copyLink()','btn primary')+'<p id="copied">航线卡只在体验港中结算，不会进入真人榜。</p>')
+ $('link').value=shareText
+}
+function sendNote(){
+ if(online()&&!lastErr)return shareTrip()
+ if(online())localGame()
+ if(!finished()||!lit(sea(),mine()))return pop('把你的航线发给朋友','<p>先走完一条经过任意宝箱的金线。对方可以在另一台手机上跟你合作。真人港会自动入账，网络受限时也可以在体验港用航线卡，双方用链接带回成绩。</p>'+(!online()&&G.k===0&&G.l===1?btn('试试第一图示范','sample()','btn'):'')+btn('继续画金线','closePop()','btn primary'))
+ let code=rnd(8),t=day(),x=mine()
+ G.cards={...G.cards,[code]:{x:copy(x),t}};saveGame()
+ giftLink([code,t,x.p,G.k,G.l,hi(),profile().bits[t]],'离线航线卡','发给朋友后你可以离开。朋友打开就能合作，你打开朋友发回的回执才会入账。若想自动同步，请进入真人港。')
+}
+function replyNote(){
+ if(mate().id!==-99||!mate().code)return
+ giftLink([mate().code,day(),path(),G.k,G.l,0,0,1],'把合作成绩发回去','让朋友用发出航线卡的浏览器打开回执，就能记下你们共同的成绩。')
+}
+function takeNote(raw){
+ if(busy)return
+ G=read(key+'demo',null)||demo()
+ history.replaceState(null,'',location.pathname+location.search);draw()
+ try{
+ if(raw.length>480||!/^[a-zA-Z0-9_-]+$/.test(raw))throw 0
+ let [code,t,p,k,l,v,bits,reply]=JSON.parse(atob(raw.replaceAll('-','+').replaceAll('_','/')))
+ let y={id:-99,rid:9001,t,p,k,l,code},m=maps[t]
+ if(typeof code!=='string'||!(/^[a-f0-9]{16}$/).test(code)||!all.includes(t)||!T.valid(m,y)||!lit(m,y)||!Number.isInteger(v)||v<0||v>3000||!Number.isInteger(bits)||bits<0||bits>7)throw 0
+ let saved=G.cards?.[code]
+ if(reply===1){
+  if(!saved||saved.t!==t||saved.x.k!==G.k||saved.x.l!==G.l)return pop('找不到原航线卡','<p>请用发卡的设备和浏览器打开回执。重开体验港会清空原来的航线卡。</p>')
+  let r=T.trial(m,saved.x,y),result=T.apply(profile(),t,r.v,r.bits)
+  G.t=t;draw()
+  pop('已收到合作回执',log('合开 '+mark(m,r.bits)+' 的宝箱，共得 '+r.v+'。本图纪录增加 '+result.add+'，现在是 '+hi()+'。')+btn('继续游戏','closePop()','btn primary'))
+  return
+ }
+ if(saved)return pop('这是你发出的航线卡','<p>把链接发给另一位朋友，对方可直接合作。</p>')
+ G.ledger[-99]=T.stats();T.apply(G.ledger[-99],t,v,bits);G.boats=G.boats.filter(a=>a.id!==-99);G.boats.push(y)
+ select(y);showHint('朋友已到过 '+mark(m,lit(m,y))+' 的宝箱。合开后发回执，帮朋友记分。')
+ }catch{pop('无法读取航线卡','<p>这条链接不完整，请复制完整的原链接。现有成绩不受影响。</p>')}
+}
+init();load()
+window.addEventListener('hashchange',load)
+window.addEventListener('focus',()=>{if(online()&&!busy&&!$('dlg').open&&Date.now()-fetched>2000)sync(null,true)})
+$('dlg').addEventListener('cancel',e=>{if(busy)e.preventDefault()})
+</script></body></html>
